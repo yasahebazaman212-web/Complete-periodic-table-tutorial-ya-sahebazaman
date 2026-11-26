@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ماجراجویی عناصر | Element Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* ================== THEME VARIABLES ================== */
+:root{--bg1:#060a18;--bg2:#160b33;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.11);--bd:rgba(255,255,255,.13);--tx:#eef2ff;--mu:#9aa4c7;--a1:#22d3ee;--a2:#e879f9;--ok:#34d399;--bad:#f87171;--gold:#fbbf24;--onTx:#fff}
+[data-theme=aurora]{--a1:#34d399;--a2:#a78bfa}
+[data-theme=sunset]{--a1:#fb923c;--a2:#f472b6}
+[data-theme=matrix]{--a1:#a3e635;--a2:#22c55e}
+[data-theme=royal]{--a1:#fbbf24;--a2:#818cf8}
+[data-mode=light]{--bg1:#e9eefc;--bg2:#fbeffd;--glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.88);--bd:rgba(30,41,59,.14);--tx:#0f172a;--mu:#52607a;--onTx:#0f172a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:Vazirmatn,system-ui,sans-serif;background:radial-gradient(1200px 800px at 85% -10%,var(--bg2),var(--bg1) 70%) fixed;color:var(--tx);overflow-x:hidden;padding-bottom:86px}
+body.ingame{padding-bottom:12px}
+button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none}
+input,textarea{font-family:inherit}
+#bg,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0}#fx{z-index:200}
+.glass{background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px}
+.mu{color:var(--mu)}
+.pad{padding:12px}
+/* ================== TOP BAR ================== */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--glass);border-bottom:1px solid var(--bd);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px}
+.brand .dot{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;box-shadow:0 0 18px var(--a1);font-size:16px}
+.brand span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp{flex:1}
+.pill{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;background:var(--glass2);border:1px solid var(--bd);font-weight:700;font-size:13px;white-space:nowrap}
+.ib{width:36px;height:36px;border-radius:12px;background:var(--glass2);border:1px solid var(--bd);display:grid;place-items:center;font-size:16px;transition:.2s}
+.ib:hover{transform:translateY(-2px);box-shadow:0 0 14px var(--a1)}
+@media(max-width:560px){.brand span{display:none}.pill.hm{display:none}.top{gap:5px;padding:8px}}
+/* ================== BOTTOM NAV ================== */
+.nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:6px;border-radius:22px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;border-radius:16px;font-size:20px;min-width:62px;transition:.2s}
+.nav button small{font-size:10px;font-weight:600;color:var(--mu)}
+.nav button.act{background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 35%,transparent),color-mix(in srgb,var(--a2) 35%,transparent));box-shadow:0 0 14px color-mix(in srgb,var(--a1) 50%,transparent)}
+.nav button.act small{color:var(--tx)}
+body.ingame .nav{display:none}
+/* ================== LAYOUT ================== */
+#app{position:relative;z-index:5;max-width:1180px;margin:0 auto;padding:16px 12px}
+.screen{animation:enter .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+h2.st{font-size:22px;font-weight:900;margin:4px 0 12px;display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;font-weight:800;background:linear-gradient(135deg,var(--a1),var(--a2));color:#0b1020;box-shadow:0 6px 24px color-mix(in srgb,var(--a1) 40%,transparent);transition:.2s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--glass2);color:var(--tx);border:1px solid var(--bd);box-shadow:none}
+.btn:disabled{opacity:.45;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{text-align:center;justify-content:center}
+/* ================== MENU ================== */
+.hero{text-align:center;padding:18px 0 10px}
+.glow-t{font-size:clamp(34px,7vw,64px);font-weight:900;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a1));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--a1) 45%,transparent))}
+@keyframes shine{to{background-position:200%}}
+.logo-atom{width:110px;height:110px;margin:0 auto 6px;position:relative}
+.logo-atom .nuc{position:absolute;inset:42px;border-radius:50%;background:radial-gradient(circle,#fff,var(--a2));box-shadow:0 0 25px var(--a2)}
+.logo-atom i{position:absolute;inset:6px;border:2px solid var(--a1);border-radius:50%;transform:rotateX(70deg);animation:orb 4s linear infinite}
+.logo-atom i:nth-child(3){transform:rotate(60deg) rotateX(70deg);animation-duration:5s;border-color:var(--a2)}
+.logo-atom i:nth-child(4){transform:rotate(-60deg) rotateX(70deg);animation-duration:6s}
+.logo-atom i::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--a1);top:-5px;left:50%;box-shadow:0 0 10px var(--a1)}
+@keyframes orb{to{rotate:360deg}}
+.pcard{display:flex;align-items:center;gap:14px;padding:14px;max-width:620px;margin:10px auto}
+.av{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 30%,transparent),color-mix(in srgb,var(--a2) 30%,transparent));border:1px solid var(--bd)}
+.pinfo{flex:1;display:flex;flex-direction:column;gap:3px}
+.pinfo small{color:var(--mu)}
+.xbar,.pbar{height:8px;border-radius:9px;background:var(--glass2);overflow:hidden}
+.xbar i,.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));border-radius:9px;transition:width 1s}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--a1) calc(var(--p)*1%),var(--glass2) 0);display:grid;place-items:center}
+.ring span{width:50px;height:50px;border-radius:50%;background:var(--bg1);display:grid;place-items:center;font-weight:800;font-size:13px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-width:760px;margin:14px auto}
+.mbtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px;border-radius:20px;background:var(--glass);border:1px solid var(--bd);font-size:30px;transition:.25s;backdrop-filter:blur(10px)}
+.mbtn span{font-size:14px;font-weight:700}
+.mbtn:hover{transform:translateY(-4px);border-color:var(--a1);box-shadow:0 0 22px color-mix(in srgb,var(--a1) 35%,transparent)}
+.mbtn.big{grid-column:1/-1;flex-direction:row;justify-content:center;font-size:34px;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 30%,transparent),color-mix(in srgb,var(--a2) 30%,transparent))}
+.mbtn.big span{font-size:20px;font-weight:900}
+.badge{position:absolute;top:8px;inset-inline-end:10px;background:var(--bad);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px}
+/* ================== MAP ================== */
+.wstrip{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:thin}
+.wbtn{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;width:74px;padding:8px 4px;border-radius:16px;background:var(--glass);border:1px solid var(--bd);font-size:24px;transition:.2s}
+.wbtn small{font-size:10px;font-weight:700}
+.wbtn.act{border-color:var(--wc);box-shadow:0 0 16px var(--wc);background:color-mix(in srgb,var(--wc) 22%,transparent)}
+.wbtn.lock{opacity:.4;filter:grayscale(1)}
+.whead{padding:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-color:color-mix(in srgb,var(--wc) 60%,transparent)}
+.whead .wi{font-size:42px;filter:drop-shadow(0 0 12px var(--wc))}
+.whead h3{font-size:20px;font-weight:900}
+.echips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.echips span{font-size:12px;font-weight:800;padding:3px 7px;border-radius:8px;background:var(--glass2);border:1px solid var(--bd);opacity:.5}
+.echips span.on{opacity:1;background:color-mix(in srgb,var(--c) 30%,transparent);border-color:var(--c);box-shadow:0 0 8px color-mix(in srgb,var(--c) 50%,transparent)}
+.path{position:relative;margin:10px auto 20px;max-width:560px}
+.path svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{position:absolute;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;background:var(--glass2);border:2px solid var(--bd);transition:.25s;backdrop-filter:blur(8px)}
+.node small{font-size:11px;font-weight:800;line-height:1}
+.node .nst{position:absolute;bottom:-18px;font-size:13px;color:var(--gold);letter-spacing:1px;white-space:nowrap}
+.node.done{border-color:var(--wc);background:color-mix(in srgb,var(--wc) 25%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--wc) 60%,transparent)}
+.node.cur{border-color:var(--a1);animation:pulse 1.6s infinite}
+.node.lock{opacity:.4;filter:grayscale(1)}
+.node.boss{width:86px;height:86px;font-size:34px}
+.node:not(.lock):hover{transform:translate(-50%,-50%) scale(1.1)}
+.node .tl{position:absolute;top:-20px;font-size:10px;white-space:nowrap;color:var(--mu);font-weight:600}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a1) 70%,transparent)}50%{box-shadow:0 0 0 14px transparent}}
+/* ================== PERIODIC TABLE ================== */
+.tblwrap{overflow-x:auto;padding:6px;-webkit-overflow-scrolling:touch}
+.ptable{display:grid;grid-template-columns:repeat(18,minmax(34px,1fr));gap:3px;min-width:640px;direction:ltr}
+.ptable .gap{grid-column:1/-1;height:10px}
+.cell{aspect-ratio:1/1.12;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:var(--glass);border:1px solid var(--bd);transition:transform .2s,box-shadow .3s;overflow:hidden;cursor:pointer;user-select:none}
+.cell b{font-size:clamp(11px,1.45vw,19px);font-weight:900;line-height:1}
+.cell .z{position:absolute;top:2px;left:3px;font-size:8px;opacity:.75}
+.cell .n{font-size:7px;max-width:96%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9;margin-top:2px}
+.cell.on{background:color-mix(in srgb,var(--c) 30%,transparent);border-color:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 10px color-mix(in srgb,var(--c) 25%,transparent);color:var(--onTx)}
+.cell.on:hover{transform:scale(1.18);z-index:3;box-shadow:0 0 22px var(--c)}
+.cell.off{filter:grayscale(1);opacity:.38}
+.cell.void{background:transparent;border:none;cursor:default}
+.cell.ph{font-size:8px;color:var(--mu);cursor:default}
+.cell.ghost{opacity:.55;font-weight:800;font-size:11px;cursor:default}
+.cell.void2{opacity:.25;cursor:default}
+.cell.target{border:2px dashed var(--a1);background:color-mix(in srgb,var(--a1) 8%,transparent);animation:tgl 1.8s infinite}
+.cell.blank{border:2px dashed var(--mu);font-weight:900;color:var(--mu)}
+.cell.blank.cur{border-color:var(--gold);color:var(--gold);box-shadow:0 0 18px var(--gold);animation:tgl 1s infinite;transform:scale(1.1);z-index:2}
+.cell.hov{background:color-mix(in srgb,var(--a1) 35%,transparent)}
+.cell.bad{animation:shake .4s;border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 35%,transparent)!important}
+.cell.hintc{box-shadow:0 0 0 3px var(--gold),0 0 22px var(--gold)!important;animation:tgl .6s infinite}
+.cell.pop{animation:ignite .8s ease-out}
+.cell.ignite{animation:ignite 1.2s ease-out both}
+@keyframes ignite{0%{transform:scale(.4);filter:brightness(3) saturate(2);opacity:0}60%{transform:scale(1.25);filter:brightness(2)}100%{transform:none;filter:none;opacity:1}}
+@keyframes tgl{50%{opacity:.6}}
+.mini{min-width:600px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;font-size:12px}
+.legend span{display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:var(--glass);border:1px solid var(--bd)}
+.legend i{width:11px;height:11px;border-radius:4px;display:inline-block}
+.shead{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.shead .pbar{height:12px}
+/* ================== INFO CARD ================== */
+.icard{--c:var(--a1);display:flex;flex-direction:column;gap:12px}
+.itop{display:flex;gap:14px;align-items:center}
+.isym{width:96px;height:106px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 30%,transparent);border:2px solid var(--c);box-shadow:0 0 26px color-mix(in srgb,var(--c) 60%,transparent);position:relative;flex:0 0 auto;direction:ltr}
+.isym b{font-size:40px;font-weight:900}
+.isym span{position:absolute;top:5px;left:8px;font-size:13px;font-weight:700}
+.isym small{font-size:11px}
+.isym.off{filter:grayscale(1);opacity:.5;--c:#888}
+.icard h2{font-size:24px;font-weight:900}
+.icard h3{font-size:15px;color:var(--mu);font-weight:600}
+.tag{display:inline-block;margin-top:5px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 30%,transparent);border:1px solid var(--c);font-size:12px;font-weight:700}
+.igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.igrid div{padding:8px;border-radius:12px;background:var(--glass2);border:1px solid var(--bd);text-align:center}
+.igrid small{display:block;font-size:10px;color:var(--mu)}
+.icard p{line-height:1.9;font-size:14px}
+.icard.locked{align-items:center;text-align:center}
+/* ================== MODAL & TOAST ================== */
+#modal{position:fixed;inset:0;z-index:150;background:rgba(3,6,18,.62);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px}
+#modal.show{display:flex;animation:fade .25s}
+.mbox{width:100%;max-width:520px;max-height:90vh;overflow:auto;padding:20px;animation:popIn .35s cubic-bezier(.2,1.3,.4,1);background:var(--bg1);background:color-mix(in srgb,var(--bg1) 88%,transparent)}
+@keyframes popIn{from{transform:scale(.8);opacity:0}}
+@keyframes fade{from{opacity:0}}
+#toasts{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:180;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+.toast{padding:10px 16px;border-radius:14px;background:var(--glass2);border:1px solid var(--a1);backdrop-filter:blur(12px);font-weight:700;font-size:14px;box-shadow:0 0 20px color-mix(in srgb,var(--a1) 40%,transparent);animation:tin .35s,tout .4s 2.4s forwards;color:var(--tx)}
+@keyframes tin{from{transform:translateY(-14px);opacity:0}}
+@keyframes tout{to{transform:translateY(-14px);opacity:0}}
+/* ================== GAME ================== */
+.game{position:relative;max-width:900px;margin:0 auto}
+.hud{display:flex;align-items:center;gap:8px;padding:10px;flex-wrap:wrap}
+.htitle{flex:1;min-width:120px;display:flex;flex-direction:column}
+.htitle b{font-size:15px}.htitle small{font-size:12px;color:var(--mu)}
+.hearts{font-size:18px;letter-spacing:1px}
+.hstat{font-weight:800;padding:5px 10px;border-radius:12px;background:var(--glass2)}
+.combo{color:var(--gold);min-width:20px}
+.combo.hot{animation:pulse 1s infinite;text-shadow:0 0 10px var(--gold)}
+.tbar{height:7px;border-radius:9px;background:var(--glass2);margin:8px 2px;overflow:hidden;visibility:hidden}
+.tbar.show{visibility:visible}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--gold),var(--bad));background-size:300% 100%;transition:width .1s linear}
+.items{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+.items button{padding:6px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--bd);font-weight:700;font-size:13px}
+.items button:hover{border-color:var(--gold)}
+.stage{position:relative;min-height:340px;padding:8px 0}
+.stage.enter{animation:enter .4s}
+.inst{text-align:center;color:var(--mu);font-size:14px;margin:4px 0 12px;line-height:1.8}
+.qcount{text-align:center;font-weight:800;color:var(--mu);font-size:13px}
+.qcard{max-width:560px;margin:10px auto;padding:22px;text-align:center}
+.qp{font-size:18px;font-weight:700;line-height:1.8}
+.qbig{font-size:64px;font-weight:900;margin-top:6px;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--a1) 50%,transparent));direction:ltr}
+.pop{animation:popIn .4s cubic-bezier(.2,1.3,.4,1)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:12px auto}
+.opt{padding:16px 10px;border-radius:16px;background:var(--glass);border:1px solid var(--bd);font-weight:800;font-size:16px;transition:.2s;backdrop-filter:blur(10px)}
+.opt:hover:not(:disabled){border-color:var(--a1);transform:translateY(-2px);box-shadow:0 0 16px color-mix(in srgb,var(--a1) 40%,transparent)}
+.opt.right{background:color-mix(in srgb,var(--ok) 35%,transparent);border-color:var(--ok);box-shadow:0 0 18px var(--ok)}
+.opt.wrongb{background:color-mix(in srgb,var(--bad) 35%,transparent);border-color:var(--bad);animation:shake .4s}
+.opt.gone{opacity:.15}
+.clues{list-style:none;display:flex;flex-direction:column;gap:8px;text-align:start}
+.clues li{padding:10px 12px;border-radius:12px;background:var(--glass2);border:1px solid var(--bd);font-size:15px;animation:enter .4s both}
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:9px;max-width:600px;margin:auto}
+.mc2{perspective:700px;aspect-ratio:3/3.6;padding:0}
+.mc2 .in{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.mc2.flip .in{transform:rotateY(180deg)}
+.fr,.bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd);padding:4px}
+.fr{background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 35%,transparent),color-mix(in srgb,var(--a2) 35%,transparent));font-size:30px}
+.bk{transform:rotateY(180deg);background:color-mix(in srgb,var(--c) 28%,var(--bg1));border-color:var(--c);text-align:center}
+.bk b{font-size:30px;font-weight:900}.bk span{font-size:13px;font-weight:800}
+.mc2.done .bk{box-shadow:0 0 18px var(--c);animation:matchp .5s}
+@keyframes matchp{50%{transform:rotateY(180deg) scale(1.12)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.chip{display:flex;flex-direction:column;align-items:center;min-width:66px;padding:9px 10px;border-radius:14px;background:var(--glass2);border:1px solid var(--bd);font-size:22px;font-weight:900;transition:.2s;touch-action:none;user-select:none}
+.chip small{font-size:11px;font-weight:600;color:var(--mu)}
+.chip:hover{border-color:var(--a1)}
+.chip.sel{border-color:var(--gold);box-shadow:0 0 16px var(--gold);transform:translateY(-4px)}
+.chip.hintc{box-shadow:0 0 0 3px var(--gold),0 0 20px var(--gold)}
+.ghostdrag{position:fixed;pointer-events:none;z-index:300;transform:translate(-50%,-50%) scale(1.1);box-shadow:0 10px 30px rgba(0,0,0,.4);border-color:var(--a1)}
+.sortrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.slot{width:64px;height:70px;border-radius:14px;border:2px dashed var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.slot.filled{border-style:solid;border-color:var(--c);background:color-mix(in srgb,var(--c) 28%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--c) 50%,transparent);animation:popIn .35s}
+.slot b{font-size:22px}.slot small{font-size:11px}
+.fall{position:relative;height:min(62vh,440px);max-width:520px;margin:0 auto;border-radius:20px;overflow:hidden;direction:ltr;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--a1) 10%,transparent));border:1px solid var(--bd)}
+.fall .lane{position:absolute;top:0;bottom:0;width:1px;background:var(--bd)}
+.fitem{position:absolute;transform:translate(-50%,0);width:82px;padding:8px 4px;border-radius:16px;text-align:center;background:var(--glass2);border:2px solid var(--a1);box-shadow:0 0 20px color-mix(in srgb,var(--a1) 50%,transparent);transition:left .18s}
+.fitem b{display:block;font-size:26px;font-weight:900}.fitem small{font-size:11px}
+.baskets{position:absolute;bottom:0;left:0;right:0;height:22%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px}
+.bask{border-radius:16px 16px 10px 10px;font-weight:900;font-size:14px;border:2px solid;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:.2s}
+.bask.b0{border-color:#4dabf7;background:rgba(77,171,247,.18)}
+.bask.b1{border-color:#c0eb75;background:rgba(192,235,117,.18)}
+.bask.b2{border-color:#ffd43b;background:rgba(255,212,59,.18)}
+.bask.act{transform:translateY(-4px);box-shadow:0 0 18px currentColor}
+.bask.okf{background:color-mix(in srgb,var(--ok) 50%,transparent)}
+.bask.badf{background:color-mix(in srgb,var(--bad) 50%,transparent)}
+.gprompt{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px;margin-bottom:8px;position:sticky;top:64px;z-index:5}
+.gprompt b{font-size:36px;font-weight:900;color:var(--a1);direction:ltr}
+.gprompt em{font-style:normal;font-size:18px;font-weight:800}
+.gprompt span{color:var(--mu);font-weight:700}
+.ftxt{position:absolute;left:50%;top:40%;transform:translateX(-50%);font-weight:900;font-size:22px;color:var(--ok);pointer-events:none;animation:fup 1s forwards;z-index:20;text-shadow:0 0 12px currentColor;white-space:nowrap}
+.ftxt.gold{color:var(--gold);font-size:26px;top:30%}
+.ftxt.red{color:var(--bad)}
+@keyframes fup{to{transform:translate(-50%,-70px);opacity:0}}
+.banner{position:absolute;inset:0;display:grid;place-items:center;z-index:30;pointer-events:none}
+.banner div{font-size:30px;font-weight:900;padding:16px 28px;border-radius:20px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#0b1020;animation:popIn .5s;box-shadow:0 0 40px var(--a2)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* ================== END / INTRO ================== */
+.end{max-width:560px;margin:10px auto;padding:24px;text-align:center}
+.eicon{font-size:62px;animation:popIn .6s}
+.end h2{font-size:26px;font-weight:900;margin:6px 0}
+.stars{font-size:52px;letter-spacing:6px;margin:6px 0}
+.stars span{color:var(--glass2);-webkit-text-stroke:1px var(--bd);display:inline-block}
+.stars span.on{color:var(--gold);text-shadow:0 0 22px var(--gold);animation:starIn .6s both}
+@keyframes starIn{0%{transform:scale(0) rotate(-180deg)}70%{transform:scale(1.4)}100%{transform:none}}
+.estats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+.estats div{padding:10px;border-radius:14px;background:var(--glass2);border:1px solid var(--bd)}
+.estats small{display:block;color:var(--mu);font-size:12px}
+.estats b{font-size:20px}
+.newly{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 14px}
+.newly .cell{width:58px}
+.intro{max-width:900px;margin:auto}
+.icards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.icards>div{padding:16px;animation:enter .5s both}
+/* ================== SHOP / ACH / BOARD / SETTINGS ================== */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.sitem{padding:14px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.sitem .ic{font-size:36px}
+.sitem .sw{width:54px;height:30px;border-radius:10px}
+.sitem .btn{padding:8px 14px;font-size:13px;width:100%}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.aitem{padding:14px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+.aitem .ic{font-size:36px}
+.aitem.lock{opacity:.4;filter:grayscale(1)}
+.aitem.got{border-color:var(--gold);box-shadow:0 0 16px color-mix(in srgb,var(--gold) 35%,transparent)}
+.aitem small{color:var(--mu);font-size:11px}
+.lb{display:flex;flex-direction:column;gap:6px}
+.lbr{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.lbr .rk{width:30px;font-weight:900;font-size:18px;text-align:center}
+.lbr .av{width:42px;height:42px;font-size:24px;border-radius:12px}
+.lbr .nm{flex:1;display:flex;flex-direction:column}
+.lbr .nm small{color:var(--mu);font-size:11px}
+.lbr.me{border-color:var(--a1);box-shadow:0 0 16px color-mix(in srgb,var(--a1) 40%,transparent)}
+.setl{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:auto}
+.setr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+.tog{width:52px;height:28px;border-radius:99px;background:var(--glass2);border:1px solid var(--bd);position:relative;transition:.25s}
+.tog::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:var(--mu);transition:.25s}
+.tog.on{background:linear-gradient(90deg,var(--a1),var(--a2))}
+.tog.on::after{inset-inline-start:27px;background:#fff}
+.inp{padding:10px 12px;border-radius:12px;background:var(--glass2);border:1px solid var(--bd);color:var(--tx);font-size:14px;width:100%}
+textarea.inp{min-height:110px;direction:ltr;font-family:monospace;font-size:11px}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.revs div{padding:14px;text-align:center}
+.revs b{display:block;font-size:28px;font-weight:900;color:var(--a1)}
+.weak{display:flex;flex-wrap:wrap;gap:6px}
+.weak .cell{width:60px}
+.tut{text-align:center}
+.tut .ic{font-size:70px;animation:popIn .5s}
+.tut h3{font-size:22px;font-weight:900;margin:8px 0}
+.tut p{line-height:1.9;color:var(--mu)}
+.dots{display:flex;gap:6px;justify-content:center;margin:14px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--glass2)}
+.dots i.on{background:var(--a1);width:22px;border-radius:9px}
+.finale h1{font-size:clamp(26px,5vw,44px);font-weight:900;text-align:center;background:linear-gradient(90deg,var(--gold),var(--a2),var(--a1));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:560px){.opts{grid-template-columns:1fr}.qbig{font-size:52px}.igrid{grid-template-columns:repeat(2,1fr)}.nav button{min-width:54px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<canvas id="fx"></canvas>
+
+<header class="top">
+  <button class="brand" data-go="menu"><span class="dot">⚛</span><span id="brandName">ماجراجویی عناصر</span></button>
+  <div class="sp"></div>
+  <div class="pill" id="pLvl" title="Level"></div>
+  <div class="pill" id="pCoins" title="Coins"></div>
+  <div class="pill hm" id="pStreak" title="Streak"></div>
+  <button class="ib" id="bSound" title="Sound"></button>
+  <button class="ib" id="bMode" title="Theme"></button>
+  <button class="ib" id="bLang" title="Language" style="font-size:12px;font-weight:800"></button>
+</header>
+
+<main id="app"></main>
+
+<nav class="nav" id="nav">
+  <button data-go="menu"><span>🏠</span><small data-t="home"></small></button>
+  <button data-go="map"><span>🗺️</span><small data-t="map"></small></button>
+  <button data-go="table"><span>🧬</span><small data-t="table_s"></small></button>
+  <button data-go="review"><span>🔁</span><small data-t="review_s"></small></button>
+  <button data-go="shop"><span>🛒</span><small data-t="shop"></small></button>
+</nav>
+
+<div id="modal"></div>
+<div id="toasts"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   1) ELEMENT DATA — symbol|English|Persian|mass|category|state|use|fact
+   categories: an alkali, ae alkaline-earth, tm transition, pt post-transition,
+   md metalloid, nm reactive nonmetal, hl halogen, ng noble gas, ln lanthanide, ac actinide
+   states: s solid, l liquid, g gas, u unknown (synthetic)
+   ===================================================================== */
+const RAW = `H|Hydrogen|هیدروژن|1.008|nm|g|سوخت موشک و پیل سوختی، تولید آمونیاک|فراوان‌ترین عنصر جهان است؛ ستارگان عمدتاً از آن ساخته شده‌اند.
+He|Helium|هلیم|4.0026|ng|g|پر کردن بالن‌ها و خنک‌سازی آهنرباهای MRI|ابتدا در طیف نور خورشید کشف شد، پیش از آنکه روی زمین پیدا شود.
+Li|Lithium|لیتیم|6.94|an|s|باتری‌های قابل شارژ گوشی و خودروی برقی|سبک‌ترین فلز است و روی آب شناور می‌ماند.
+Be|Beryllium|بریلیم|9.0122|ae|s|آینه‌های تلسکوپ فضایی و آلیاژهای هوافضا|آینه‌های تلسکوپ جیمز وب از آن ساخته شده‌اند.
+B|Boron|بور|10.81|md|s|شیشه‌های مقاوم به حرارت (پیرکس) و شوینده‌ها|برای رشد دیواره سلولی گیاهان ضروری است.
+C|Carbon|کربن|12.011|nm|s|پایه مولکول‌های حیات، فولاد، الماس و گرافیت|الماس و گرافیت مغز مداد هر دو از همین عنصر ساخته شده‌اند.
+N|Nitrogen|نیتروژن|14.007|nm|g|کودهای شیمیایی و انجماد سریع مواد غذایی|حدود ۷۸٪ هوای زمین را تشکیل می‌دهد.
+O|Oxygen|اکسیژن|15.999|nm|g|تنفس، پزشکی و جوشکاری|فراوان‌ترین عنصر پوسته زمین است.
+F|Fluorine|فلوئور|18.998|hl|g|خمیردندان و پوشش نچسب تفلون|واکنش‌پذیرترین عنصر کل جدول است.
+Ne|Neon|نئون|20.180|ng|g|تابلوهای نورانی قرمز-نارنجی|نامش از واژه یونانی «نو» گرفته شده است.
+Na|Sodium|سدیم|22.990|an|s|نمک خوراکی و لامپ‌های زرد خیابان|آن‌قدر نرم است که با چاقو بریده می‌شود و با آب به شدت واکنش می‌دهد.
+Mg|Magnesium|منیزیم|24.305|ae|s|آلیاژهای سبک، فشفشه و مکمل‌های غذایی|با نور سفید خیره‌کننده‌ای می‌سوزد.
+Al|Aluminium|آلومینیم|26.982|pt|s|قوطی نوشابه، فویل و بدنه هواپیما|در قرن نوزدهم از طلا گران‌تر بود!
+Si|Silicon|سیلیسیم|28.085|md|s|تراشه‌های رایانه و سلول‌های خورشیدی|دره سیلیکون به نام همین عنصر نام‌گذاری شده است.
+P|Phosphorus|فسفر|30.974|nm|s|کبریت، کود و ساختار DNA|نوع سفید آن در تاریکی می‌درخشد.
+S|Sulfur|گوگرد|32.06|nm|s|تولید سولفوریک اسید و ولکانیزه کردن لاستیک|بوی تخم‌مرغ گندیده از ترکیبات آن است.
+Cl|Chlorine|کلر|35.45|hl|g|ضدعفونی آب استخر و تولید PVC|گازی زرد مایل به سبز و سمی است.
+Ar|Argon|آرگون|39.948|ng|g|جوشکاری با گاز محافظ و لامپ رشته‌ای|حدود ۱٪ هوای زمین است.
+K|Potassium|پتاسیم|39.098|an|s|کودهای کشاورزی و تنظیم ضربان قلب|موز سرشار از این عنصر است.
+Ca|Calcium|کلسیم|40.078|ae|s|استخوان، دندان، سیمان و گچ|فراوان‌ترین فلز در بدن انسان است.
+Sc|Scandium|اسکاندیم|44.956|tm|s|آلیاژ آلومینیم در دوچرخه‌های مسابقه|مندلیف وجود آن را پیش از کشف پیش‌بینی کرده بود.
+Ti|Titanium|تیتانیم|47.867|tm|s|ایمپلنت‌های پزشکی و بدنه هواپیما|به اندازه فولاد محکم ولی حدود ۴۵٪ سبک‌تر است.
+V|Vanadium|وانادیم|50.942|tm|s|فولادهای مقاوم ابزارسازی|ترکیباتش رنگ‌های بسیار متنوعی دارند.
+Cr|Chromium|کروم|51.996|tm|s|آبکاری براق و فولاد ضدزنگ|رنگ سبز زمرد و قرمز یاقوت از آن است.
+Mn|Manganese|منگنز|54.938|tm|s|تولید فولاد و باتری‌های قلیایی|برای فتوسنتز گیاهان ضروری است.
+Fe|Iron|آهن|55.845|tm|s|فولاد، ساختمان‌سازی و هموگلوبین خون|هسته زمین عمدتاً از آن ساخته شده است.
+Co|Cobalt|کبالت|58.933|tm|s|آهنرباهای قوی، باتری و رنگ آبی|رنگ آبی کاشی‌های تاریخی ایرانی از ترکیبات آن است.
+Ni|Nickel|نیکل|58.693|tm|s|فولاد ضدزنگ و سکه‌ها|سکه ۵ سنتی آمریکا به نام آن «نیکل» خوانده می‌شود.
+Cu|Copper|مس|63.546|tm|s|سیم‌کشی برق و لوله‌کشی|معدن سرچشمه کرمان از بزرگ‌ترین معادن آن در جهان است.
+Zn|Zinc|روی|65.38|tm|s|گالوانیزه کردن آهن و باتری|برای سیستم ایمنی بدن ضروری است.
+Ga|Gallium|گالیم|69.723|pt|s|LED و نیمه‌رساناها|در کف دست ذوب می‌شود (۲۹.۸ درجه).
+Ge|Germanium|ژرمانیم|72.630|md|s|فیبر نوری و عدسی‌های فروسرخ|نخستین ترانزیستورها از آن ساخته شدند.
+As|Arsenic|آرسنیک|74.922|md|s|نیمه‌رسانا و نگهدارنده چوب|در گذشته به «سم پادشاهان» معروف بود.
+Se|Selenium|سلنیم|78.971|nm|s|سلول‌های نوری و دستگاه فتوکپی|نامش از سلنه، الهه ماه در یونان، گرفته شده است.
+Br|Bromine|برم|79.904|hl|l|مواد ضدحریق و داروسازی|تنها نافلزی است که در دمای اتاق مایع است.
+Kr|Krypton|کریپتون|83.798|ng|g|لامپ‌های فلاش عکاسی|نام سیاره سوپرمن از آن گرفته شده است.
+Rb|Rubidium|روبیدیم|85.468|an|s|ساعت‌های اتمی و ماهواره‌های GPS|در هوا خودبه‌خود آتش می‌گیرد.
+Sr|Strontium|استرانسیم|87.62|ae|s|رنگ قرمز آتش‌بازی|نامش از روستایی در اسکاتلند گرفته شده است.
+Y|Yttrium|ایتریم|88.906|tm|s|LED سفید و ابررساناها|به نام روستای ایتربی سوئد نام‌گذاری شده است.
+Zr|Zirconium|زیرکونیم|91.224|tm|s|غلاف میله‌های سوخت هسته‌ای|زیرکن، سنگ قیمتی شبیه الماس، از آن است.
+Nb|Niobium|نیوبیم|92.906|tm|s|آهنرباهای ابررسانای شتاب‌دهنده‌ها|به نام نیوبه، دختر تانتالوس در اسطوره‌ها، نام‌گذاری شد.
+Mo|Molybdenum|مولیبدن|95.95|tm|s|فولادهای مقاوم در دمای بالا|برای آنزیم‌های تثبیت نیتروژن در گیاهان لازم است.
+Tc|Technetium|تکنسیم|98|tm|s|تصویربرداری پزشکی هسته‌ای|نخستین عنصری که به‌صورت مصنوعی ساخته شد.
+Ru|Ruthenium|روتنیم|101.07|tm|s|اتصالات الکتریکی و کاتالیزور|نامش از «روتنیا»، نام لاتین روسیه است.
+Rh|Rhodium|رودیم|102.91|tm|s|مبدل‌های کاتالیستی خودرو|از گران‌ترین فلزات جهان است.
+Pd|Palladium|پالادیم|106.42|tm|s|کاتالیزور و جواهرسازی|می‌تواند ۹۰۰ برابر حجم خود هیدروژن جذب کند.
+Ag|Silver|نقره|107.87|tm|s|جواهرات، آینه و الکترونیک|بهترین رسانای الکتریسیته در میان همه فلزات است.
+Cd|Cadmium|کادمیم|112.41|tm|s|باتری نیکل-کادمیم و رنگدانه زرد|بسیار سمی است و مصرفش محدود شده است.
+In|Indium|ایندیم|114.82|pt|s|صفحه‌نمایش‌های لمسی (ITO)|هنگام خم شدن صدای «جیغ» می‌دهد.
+Sn|Tin|قلع|118.71|pt|s|لحیم‌کاری و قوطی کنسرو|عصر مفرغ با آلیاژ آن و مس آغاز شد.
+Sb|Antimony|آنتیموان|121.76|md|s|مواد ضدحریق و آلیاژ باتری|در مصر باستان برای سرمه چشم به کار می‌رفت.
+Te|Tellurium|تلوریم|127.60|md|s|سلول‌های خورشیدی لایه نازک|مقدار کمی از آن بوی سیر به نفس می‌دهد.
+I|Iodine|ید|126.90|hl|s|ضدعفونی زخم و نمک یددار|جامد آن مستقیماً به بخار بنفش تبدیل می‌شود.
+Xe|Xenon|زنون|131.29|ng|g|چراغ‌های جلوی خودرو و پیشرانه یونی فضاپیما|نامش به معنای «بیگانه» است.
+Cs|Caesium|سزیم|132.91|an|s|ساعت‌های اتمی مرجع|تعریف رسمی «ثانیه» بر اساس نوسان اتم آن است.
+Ba|Barium|باریم|137.33|ae|s|عکس‌برداری از دستگاه گوارش و رنگ سبز آتش‌بازی|با شعله سبز می‌سوزد.
+La|Lanthanum|لانتان|138.91|ln|s|عدسی دوربین و باتری خودروهای هیبریدی|نامش به معنای «پنهان ماندن» است.
+Ce|Cerium|سریم|140.12|ln|s|سنگ فندک و صیقل شیشه|فراوان‌ترین عنصر خاکی کمیاب است.
+Pr|Praseodymium|پرازئودیمیم|140.91|ln|s|عینک جوشکاری و آهنربا|نامش یعنی «دوقلوی سبز».
+Nd|Neodymium|نئودیمیم|144.24|ln|s|قوی‌ترین آهنرباهای دائمی|در هدفون، هارد دیسک و موتور خودروی برقی یافت می‌شود.
+Pm|Promethium|پرومتیم|145|ln|s|باتری‌های هسته‌ای کوچک|به نام پرومته، آورنده آتش در اسطوره‌ها، نام گرفت.
+Sm|Samarium|ساماریم|150.36|ln|s|آهنربای مقاوم در دمای بالا|نخستین عنصری که به نام یک شخص نام‌گذاری شد.
+Eu|Europium|یوروپیم|151.96|ln|s|فسفر قرمز صفحه‌نمایش و ضدجعل اسکناس|در اسکناس‌های یورو برای ضدجعل به کار رفته است.
+Gd|Gadolinium|گادولینیم|157.25|ln|s|ماده حاجب در تصویربرداری MRI|نزدیک دمای اتاق خاصیت مغناطیسی‌اش را از دست می‌دهد.
+Tb|Terbium|تربیم|158.93|ln|s|فسفر سبز لامپ‌ها و صفحه‌نمایش|یکی از چهار عنصری است که نامش از روستای ایتربی آمده.
+Dy|Dysprosium|دیسپروزیم|162.50|ln|s|آهنربای موتورهای برقی و توربین بادی|نامش یعنی «دیریاب».
+Ho|Holmium|هولمیم|164.93|ln|s|لیزرهای پزشکی|قوی‌ترین گشتاور مغناطیسی را در میان عناصر دارد.
+Er|Erbium|اربیم|167.26|ln|s|تقویت‌کننده سیگنال فیبر نوری|به شیشه رنگ صورتی می‌دهد.
+Tm|Thulium|تولیم|168.93|ln|s|دستگاه‌های پرتونگاری قابل حمل|از کمیاب‌ترین لانتانیدهاست.
+Yb|Ytterbium|ایتربیم|173.05|ln|s|دقیق‌ترین ساعت‌های اتمی آزمایشگاهی|به نام روستای ایتربی سوئد است.
+Lu|Lutetium|لوتسیم|174.97|ln|s|درمان سرطان و آشکارسازهای PET|نامش از «لوتسیا»، نام قدیم پاریس است.
+Hf|Hafnium|هافنیم|178.49|tm|s|میله‌های کنترل راکتور هسته‌ای|نامش از «هافنیا»، نام لاتین کپنهاگ است.
+Ta|Tantalum|تانتال|180.95|tm|s|خازن‌های کوچک گوشی همراه|در برابر خوردگی تقریباً شکست‌ناپذیر است.
+W|Tungsten|تنگستن|183.84|tm|s|رشته لامپ و مته‌های فوق سخت|بالاترین نقطه ذوب را در میان فلزات دارد.
+Re|Rhenium|رنیم|186.21|tm|s|پره‌های موتور جت و توربین|آخرین عنصر پایدار طبیعی بود که کشف شد.
+Os|Osmium|اسمیم|190.23|tm|s|نوک خودنویس و کنتاکت الکتریکی|چگال‌ترین عنصر طبیعی است.
+Ir|Iridium|ایریدیم|192.22|tm|s|شمع خودرو و نمونه استاندارد کیلوگرم|لایه غنی از آن نشانه برخورد شهاب‌سنگ و انقراض دایناسورهاست.
+Pt|Platinum|پلاتین|195.08|tm|s|جواهرات، کاتالیزور و داروی شیمی‌درمانی|اسپانیایی‌ها آن را «نقره کوچک» می‌نامیدند.
+Au|Gold|طلا|196.97|tm|s|جواهرات، پشتوانه پول و اتصالات الکترونیکی|همه آنچه در تاریخ استخراج شده در مکعبی ۲۲ متری جا می‌شود.
+Hg|Mercury|جیوه|200.59|tm|l|دماسنج‌های قدیمی و لامپ فلورسنت|تنها فلزی است که در دمای اتاق مایع است.
+Tl|Thallium|تالیم|204.38|pt|s|شیشه‌های خاص و آشکارساز فروسرخ|نامش یعنی «شاخه سبز» به خاطر خط سبز طیفش.
+Pb|Lead|سرب|207.2|pt|s|باتری خودرو و محافظ پرتو ایکس|رومیان لوله‌های آب را از آن می‌ساختند.
+Bi|Bismuth|بیسموت|208.98|pt|s|داروهای معده و آلیاژهای زودذوب|بلورهایش رنگین‌کمانی و پله‌ای هستند.
+Po|Polonium|پولونیم|209|pt|s|حذف الکتریسیته ساکن در صنعت|ماری کوری آن را به نام لهستان، زادگاهش، نام‌گذاری کرد.
+At|Astatine|استاتین|210|hl|s|پژوهش درمان سرطان با پرتو آلفا|کمیاب‌ترین عنصر طبیعی پوسته زمین است.
+Rn|Radon|رادون|222|ng|g|پژوهش زمین‌شناسی و پیش‌بینی زلزله|گازی پرتوزا که در زیرزمین‌ها جمع می‌شود.
+Fr|Francium|فرانسیم|223|an|s|پژوهش‌های طیف‌سنجی اتمی|ناپایدارترین عنصر طبیعی است؛ نیمه‌عمر ۲۲ دقیقه.
+Ra|Radium|رادیم|226|ae|s|صفحه ساعت‌های شب‌نما (در گذشته)|توسط ماری و پیر کوری کشف شد.
+Ac|Actinium|اکتینیم|227|ac|s|منبع نوترون و درمان هدفمند سرطان|در تاریکی با نور آبی کم‌رنگ می‌درخشد.
+Th|Thorium|توریم|232.04|ac|s|سوخت پیشنهادی راکتورهای آینده|به نام ثور، خدای رعد اسکاندیناوی، نام‌گذاری شد.
+Pa|Protactinium|پروتاکتینیم|231.04|ac|s|پژوهش؛ تعیین سن رسوبات اقیانوسی|از کمیاب‌ترین و گران‌ترین عناصر طبیعی است.
+U|Uranium|اورانیم|238.03|ac|s|سوخت نیروگاه‌های هسته‌ای|سنگین‌ترین عنصری است که به مقدار زیاد در طبیعت یافت می‌شود.
+Np|Neptunium|نپتونیم|237|ac|s|تولید پلوتونیم-۲۳۸ برای فضاپیماها|به نام سیاره نپتون نام‌گذاری شد.
+Pu|Plutonium|پلوتونیم|244|ac|s|باتری هسته‌ای کاوشگرهای فضایی|کاوشگر وویجر با انرژی آن کار می‌کند.
+Am|Americium|امریسیم|243|ac|s|آشکارسازهای دود خانگی|در بسیاری از خانه‌ها مقدار بسیار ناچیزی از آن هست.
+Cm|Curium|کوریم|247|ac|s|منبع پرتو در طیف‌سنج مریخ‌نوردها|به افتخار ماری و پیر کوری نام‌گذاری شد.
+Bk|Berkelium|برکلیم|247|ac|s|ساخت عناصر سنگین‌تر مانند تنسین|به نام شهر برکلی در کالیفرنیا است.
+Cf|Californium|کالیفرنیم|251|ac|s|راه‌اندازی راکتور و اکتشاف نفت و طلا|از گران‌ترین مواد جهان است.
+Es|Einsteinium|اینشتینیم|252|ac|s|پژوهش؛ ساخت مندلیفیم|در بقایای نخستین آزمایش بمب هیدروژنی کشف شد.
+Fm|Fermium|فرمیم|257|ac|s|پژوهش؛ مطالعه شکافت خودبه‌خودی|به افتخار انریکو فرمی نام‌گذاری شد.
+Md|Mendelevium|مندلیفیم|258|ac|s|پژوهش؛ نخستین عنصری که اتم‌به‌اتم ساخته شد|به افتخار مندلیف، خالق جدول تناوبی، نام گرفت.
+No|Nobelium|نوبلیم|259|ac|s|پژوهش در شیمی عناصر فوق سنگین|به افتخار آلفرد نوبل نام‌گذاری شد.
+Lr|Lawrencium|لارنسیم|266|ac|s|پژوهش؛ آخرین عضو سری اکتینیدها|به نام ارنست لارنس، مخترع سیکلوترون است.
+Rf|Rutherfordium|رادرفوردیم|267|tm|u|فقط پژوهش؛ هم‌گروه هافنیم|به افتخار ارنست رادرفورد، کاشف هسته اتم، نام‌گذاری شد.
+Db|Dubnium|دوبنیم|268|tm|u|فقط پژوهش؛ هم‌گروه تانتال|به نام شهر دوبنا در روسیه است.
+Sg|Seaborgium|سیبورگیم|269|tm|u|فقط پژوهش؛ هم‌گروه تنگستن|نخستین عنصری که به نام فردی زنده نام‌گذاری شد.
+Bh|Bohrium|بوریم|270|tm|u|فقط پژوهش؛ هم‌گروه رنیم|به افتخار نیلز بور، فیزیکدان دانمارکی.
+Hs|Hassium|هاسیم|269|tm|u|فقط پژوهش؛ هم‌گروه اسمیم|نامش از ایالت هسن آلمان گرفته شده است.
+Mt|Meitnerium|مایتنریم|278|tm|u|فقط پژوهش؛ هم‌گروه ایریدیم|به افتخار لیزه مایتنر، از کاشفان شکافت هسته‌ای.
+Ds|Darmstadtium|دارمشتادتیم|281|tm|u|فقط پژوهش؛ هم‌گروه پلاتین|به نام شهر دارمشتات آلمان است.
+Rg|Roentgenium|رونتگنیم|282|tm|u|فقط پژوهش؛ هم‌گروه طلا|به افتخار رونتگن، کاشف پرتو ایکس.
+Cn|Copernicium|کوپرنیسیم|285|tm|u|فقط پژوهش؛ هم‌گروه جیوه|به افتخار کوپرنیک، ستاره‌شناس لهستانی.
+Nh|Nihonium|نیهونیم|286|pt|u|فقط پژوهش؛ هم‌گروه تالیم|نخستین عنصری که در آسیا (ژاپن) کشف شد.
+Fl|Flerovium|فلروویم|289|pt|u|فقط پژوهش؛ هم‌گروه سرب|به نام آزمایشگاه فلروف روسیه است.
+Mc|Moscovium|مسکوویم|290|pt|u|فقط پژوهش؛ هم‌گروه بیسموت|به نام استان مسکو نام‌گذاری شد.
+Lv|Livermorium|لیورموریم|293|pt|u|فقط پژوهش؛ هم‌گروه پولونیم|به نام آزمایشگاه ملی لیورمور آمریکا است.
+Ts|Tennessine|تنسین|294|hl|u|فقط پژوهش؛ هم‌گروه استاتین|به نام ایالت تنسی آمریکا است.
+Og|Oganesson|اوگانسون|294|ng|u|فقط پژوهش؛ هم‌گروه رادون|سنگین‌ترین عنصر شناخته‌شده؛ به نام یوری اوگانسیان.`;
+
+/* Position on the table computed from atomic number */
+function posOf(z){
+  if(z>=57&&z<=71) return {period:6,group:null,r:9,c:z-54};
+  if(z>=89&&z<=103) return {period:7,group:null,r:10,c:z-86};
+  let period,g;
+  if(z<=2){period=1;g=z===1?1:18;}
+  else if(z<=18){period=z<=10?2:3;const k=z-(period===2?3:11)+1;g=k<=2?k:k+10;}
+  else if(z<=54){period=z<=36?4:5;g=z-(period===4?19:37)+1;}
+  else if(z<=86){period=6;g=z<=56?z-54:z-68;}
+  else {period=7;g=z<=88?z-86:z-100;}
+  return {period,group:g,r:period,c:g};
+}
+const EL = RAW.trim().split('\n').map((line,i)=>{
+  const p=line.split('|');const z=i+1;
+  return Object.assign({z,sym:p[0],en:p[1],fa:p[2],mass:p[3],cat:p[4],state:p[5],use:p[6],fact:p[7]},posOf(z));
+});
+const BYSYM={};const GRID={};
+EL.forEach(e=>{BYSYM[e.sym]=e;GRID[e.r+'-'+e.c]=e;});
+
+const CAT={
+  an:{fa:'فلز قلیایی',en:'Alkali metal',c:'#ff4d6d'},
+  ae:{fa:'فلز قلیایی خاکی',en:'Alkaline earth metal',c:'#ff9f43'},
+  tm:{fa:'فلز واسطه',en:'Transition metal',c:'#4dabf7'},
+  pt:{fa:'فلز پس‌واسطه',en:'Post-transition metal',c:'#63e6be'},
+  md:{fa:'شبه‌فلز',en:'Metalloid',c:'#c0eb75'},
+  nm:{fa:'نافلز واکنش‌پذیر',en:'Reactive nonmetal',c:'#ffd43b'},
+  hl:{fa:'هالوژن',en:'Halogen',c:'#f783ac'},
+  ng:{fa:'گاز نجیب',en:'Noble gas',c:'#9775fa'},
+  ln:{fa:'لانتانید',en:'Lanthanide',c:'#66d9e8'},
+  ac:{fa:'اکتینید',en:'Actinide',c:'#e599f7'}
+};
+const ST={s:{fa:'جامد',en:'Solid'},l:{fa:'مایع',en:'Liquid'},g:{fa:'گاز',en:'Gas'},u:{fa:'نامعلوم (مصنوعی)',en:'Unknown (synthetic)'}};
+const clsOf=e=>e.cat==='md'?'metalloid':(['nm','hl','ng'].includes(e.cat)?'nonmetal':'metal');
+
+/* =====================================================================
+   2) WORLDS & LEVELS
+   ===================================================================== */
+const WORLDS=[
+ {fa:'دره نافلزات',en:'Nonmetal Valley',icon:'🌱',cat:'nm',els:'H C N O P S Se'},
+ {fa:'قلمرو گازهای نجیب',en:'Noble Gas Realm',icon:'👑',cat:'ng',els:'He Ne Ar Kr Xe Rn Og'},
+ {fa:'جزیره فلزات قلیایی',en:'Alkali Island',icon:'⚡',cat:'an',els:'Li Na K Rb Cs Fr'},
+ {fa:'کوهستان قلیایی خاکی',en:'Alkaline Mountains',icon:'⛰️',cat:'ae',els:'Be Mg Ca Sr Ba Ra'},
+ {fa:'مرداب هالوژن‌ها',en:'Halogen Swamp',icon:'🧪',cat:'hl',els:'F Cl Br I At Ts'},
+ {fa:'مرز شبه‌فلزات',en:'Metalloid Frontier',icon:'🔷',cat:'md',els:'B Si Ge As Sb Te'},
+ {fa:'شهر پس‌واسطه‌ها',en:'Post-Transition City',icon:'🏙️',cat:'pt',els:'Al Ga In Sn Tl Pb'},
+ {fa:'کارگاه واسطه‌ها ۱',en:'Transition Forge I',icon:'⚙️',cat:'tm',els:'Sc Ti V Cr Mn Fe Co Ni Cu Zn'},
+ {fa:'کارگاه واسطه‌ها ۲',en:'Transition Forge II',icon:'🔩',cat:'tm',els:'Y Zr Nb Mo Tc Ru Rh Pd Ag Cd'},
+ {fa:'گنجینه فلزات گران‌بها',en:'Precious Vault',icon:'💎',cat:'tm',els:'Hf Ta W Re Os Ir Pt Au Hg'},
+ {fa:'جنگل لانتانیدها ۱',en:'Lanthanide Forest I',icon:'🌌',cat:'ln',els:'La Ce Pr Nd Pm Sm Eu Gd'},
+ {fa:'جنگل لانتانیدها ۲',en:'Lanthanide Forest II',icon:'✨',cat:'ln',els:'Tb Dy Ho Er Tm Yb Lu'},
+ {fa:'راکتور اکتینیدها ۱',en:'Actinide Reactor I',icon:'☢️',cat:'ac',els:'Ac Th Pa U Np Pu Am'},
+ {fa:'راکتور اکتینیدها ۲',en:'Actinide Reactor II',icon:'🔬',cat:'ac',els:'Cm Bk Cf Es Fm Md No Lr'},
+ {fa:'آزمایشگاه فوق‌سنگین‌ها',en:'Superheavy Lab',icon:'🚀',cat:'tm',els:'Rf Db Sg Bh Hs Mt Ds Rg Cn'},
+ {fa:'لبه جدول',en:'Edge of the Table',icon:'🌋',cat:'pt',els:'Bi Po Nh Fl Mc Lv'},
+ {fa:'برج دوره‌ها و گروه‌ها',en:'Tower of Periods',icon:'🗼',cat:'ng',review:true},
+ {fa:'تاج استاد بزرگ',en:'Grandmaster Crown',icon:'🏆',cat:'hl',review:true,final:true}
+];
+const MASTER=[['استاد نافلزات','Nonmetal Master'],['استاد گازهای نجیب','Noble Gas Master'],['استاد فلزات قلیایی','Alkali Master'],['استاد قلیایی خاکی','Alkaline Earth Master'],['استاد هالوژن‌ها','Halogen Master'],['استاد شبه‌فلزات','Metalloid Master'],['استاد پس‌واسطه‌ها','Post-Transition Master'],['آهنگر واسطه‌ها','Transition Smith'],['استاد واسطه‌ها','Transition Master'],['نگهبان گنجینه','Vault Keeper'],['استاد لانتانیدها','Lanthanide Master'],['جادوگر خاک‌های کمیاب','Rare Earth Wizard'],['استاد اکتینیدها','Actinide Master'],['مهندس راکتور','Reactor Engineer'],['کاشف فوق‌سنگین','Superheavy Explorer'],['فاتح لبه جدول','Edge Conqueror'],['استاد دوره‌ها و گروه‌ها','Period Master'],['استاد بزرگ شیمی','Grandmaster of Chemistry']];
+const GTYPES=['memory','quiz','drag','clue','sort','fall','blank'];
+const TICON={memory:'🃏',quiz:'⏱️',drag:'✋',clue:'🔍',sort:'🔢',fall:'🧺',blank:'🧩',boss:'👹',grand:'🏆'};
+
+function buildLevels(){
+  WORLDS.forEach((w,wi)=>{
+    w.levels=[];
+    if(w.review){
+      const types=w.final?['quiz','clue','blank','drag','grand']:['quiz','blank','fall','sort','boss'];
+      types.forEach(tp=>w.levels.push({type:tp,focus:[],boss:tp==='boss'||tp==='grand'}));
+      return;
+    }
+    const els=w.els.split(' ').map(s=>BYSYM[s]);w.elements=els;
+    const n=els.length,k=n<=7?3:4,size=Math.ceil(n/k);
+    for(let i=0;i<k;i++){const f=els.slice(i*size,(i+1)*size);if(f.length)w.levels.push({type:GTYPES[(wi*2+i)%7],focus:f,learn:true});}
+    const pr=n>=10?3:2;
+    for(let i=0;i<pr;i++)w.levels.push({type:GTYPES[(wi*3+i+4)%7],focus:[],practice:true});
+    w.levels.push({type:'boss',boss:true,focus:[]});
+  });
+}
+buildLevels();
+
+/* =====================================================================
+   3) I18N
+   ===================================================================== */
+const I18N={
+ app:['ماجراجویی عناصر','Element Quest'],tagline:['۱۱۸ عنصر، ۱۸ دنیا، یک ماجراجویی بزرگ!','118 elements, 18 worlds, one epic quest!'],
+ play:['ادامه ماجراجویی','Continue Quest'],table:['جدول تناوبی زنده','Living Periodic Table'],table_s:['جدول','Table'],review:['مرور روزانه','Daily Review'],review_s:['مرور','Review'],
+ shop:['فروشگاه','Shop'],ach:['دستاوردها','Achievements'],board:['رتبه‌بندی','Leaderboard'],settings:['تنظیمات','Settings'],tutorial:['آموزش','Tutorial'],home:['خانه','Home'],map:['نقشه','Map'],
+ learned:['آموخته‌شده','learned'],level:['سطح','Level'],locked:['قفل','Locked'],lets_go:['بزن بریم!','Let\'s go!'],new_elements:['عناصر جدید این مرحله','New elements in this level'],
+ world:['دنیا','World'],stage:['مرحله','Level'],
+ g_memory:['کارت حافظه','Memory Cards'],g_quiz:['کوییز سریع','Speed Quiz'],g_drag:['کشیدن و رها کردن','Drag & Drop'],g_clue:['حدس از سرنخ','Clue Detective'],g_sort:['مرتب‌سازی','Atomic Sort'],g_fall:['باران عناصر','Element Rain'],g_blank:['جدول خالی','Blank Table'],g_boss:['باس فایت','Boss Fight'],g_grand:['آزمون بزرگ جدول','Grand Table Exam'],
+ mem_inst:['کارت‌ها را برگردان و هر نماد را با نام عنصرش جفت کن.','Flip cards and match each symbol with its element name.'],
+ sort_inst:['عناصر را به ترتیب عدد اتمی (از کوچک به بزرگ) لمس کن.','Tap the elements in increasing atomic number.'],
+ drag_inst:['هر عنصر را بکش و در خانه‌ی درستش رها کن (یا لمسش کن و بعد خانه را لمس کن).','Drag each element to its correct cell (or tap it, then tap the cell).'],
+ blank_inst:['نماد خانه‌ی چشمک‌زن طلایی را انتخاب کن.','Pick the symbol for the glowing golden cell.'],
+ fall_inst:['عنصر را به سبد درست هدایت کن (لمس سبد یا ← →). لمس دوباره = سقوط سریع.','Steer the element into the right basket (tap or ← →). Tap again to drop fast.'],
+ clue_inst:['از روی سرنخ‌ها عنصر را حدس بزن.','Guess the element from the clues.'],
+ grand_inst:['این عنصر را در جدول قرار بده','Place this element on the table'],
+ metal:['فلز','Metal'],metalloid:['شبه‌فلز','Metalloid'],nonmetal:['نافلز','Nonmetal'],
+ q_sym2name:['این نماد متعلق به کدام عنصر است؟','Which element has this symbol?'],q_name2sym:['نماد شیمیایی «{n}» کدام است؟','What is the symbol of “{n}”?'],
+ q_z2sym:['کدام عنصر عدد اتمی {z} دارد؟','Which element has atomic number {z}?'],q_sym2z:['عدد اتمی این عنصر چند است؟','What is the atomic number of this element?'],
+ q_period:['این عنصر در کدام دوره (ردیف) است؟','Which period (row) is this element in?'],q_group:['این عنصر در کدام گروه (ستون) است؟','Which group (column) is this element in?'],q_cat:['این عنصر به کدام دسته تعلق دارد؟','Which category does this element belong to?'],
+ category:['دسته','Category'],state:['حالت ماده','State'],use:['کاربرد','Use'],period:['دوره','Period'],group:['گروه','Group'],mass:['جرم اتمی','Atomic mass'],atomic_no:['عدد اتمی','Atomic number'],fact:['نکته جالب','Fun fact'],
+ combo:['کمبو','Combo'],paused:['بازی متوقف شد','Paused'],resume:['ادامه','Resume'],restart:['شروع دوباره','Restart'],quit:['خروج','Quit'],
+ win:['مرحله کامل شد!','Level Complete!'],lose:['ای وای! دوباره تلاش کن','Oh no! Try again'],score:['امتیاز','Score'],accuracy:['دقت','Accuracy'],coins:['سکه','Coins'],maxcombo:['بیشترین کمبو','Best combo'],
+ next:['مرحله بعد','Next level'],retry:['تکرار','Retry'],newly:['عناصر روشن‌شده در جدول','Elements lit on the table'],nextPart:['مرحله بعدی باس!','Next boss phase!'],part:['بخش','Phase'],
+ hint:['راهنما','Hint'],time:['زمان','Time'],heart:['جان','Heart'],no_item:['از این آیتم نداری؛ از فروشگاه بخر.','You have none — buy in the shop.'],
+ info_locked:['این عنصر هنوز قفل است. در «{w}» آن را یاد می‌گیری.','Locked. You will learn it in “{w}”.'],your_acc:['دقت تو','Your accuracy'],close:['بستن','Close'],
+ due:['آماده مرور','Due now'],weak:['عناصر ضعیف','Weak elements'],start_review:['شروع مرور روزانه','Start daily review'],practice_weak:['تمرین عناصر ضعیف','Practice weak elements'],
+ review_done:['مرور امروز انجام شد ✓','Today\'s review done ✓'],need4:['ابتدا حداقل ۴ عنصر یاد بگیر.','Learn at least 4 elements first.'],no_weak:['عنصر ضعیفی نداری. عالیه! 🎉','No weak elements. Great! 🎉'],
+ sr_info:['سیستم تکرار فاصله‌دار، عناصری را که اشتباه پاسخ داده‌ای بیشتر و زودتر به تو نشان می‌دهد تا برای همیشه در حافظه‌ات بمانند.','Spaced repetition shows the elements you miss more often, so they stick forever.'],
+ overall:['دقت کل','Overall accuracy'],buy:['خرید','Buy'],owned:['داری','Owned'],usebtn:['انتخاب','Use'],selected:['فعال','Active'],items:['آیتم‌ها','Items'],themes:['تم‌ها','Themes'],avatars:['آواتارها','Avatars'],
+ not_enough:['سکه کافی نداری!','Not enough coins!'],bought:['خریداری شد!','Purchased!'],you:['شیمیدان','Chemist'],
+ name:['نام بازیکن','Player name'],sound:['جلوه‌های صوتی','Sound effects'],music:['موسیقی','Music'],lightmode:['حالت روشن','Light mode'],lang:['زبان / Language','Language / زبان'],
+ export:['خروجی ذخیره','Export save'],import:['ورود ذخیره','Import save'],reset:['پاک کردن همه پیشرفت','Reset all progress'],confirm_reset:['مطمئنی؟ همه پیشرفت پاک می‌شود.','Are you sure? All progress will be erased.'],
+ imported:['ذخیره با موفقیت بارگذاری شد','Save imported'],bad_import:['کد ذخیره نامعتبر است','Invalid save code'],copy:['کپی','Copy'],copied:['کپی شد','Copied'],download:['دانلود فایل','Download file'],load:['بارگذاری','Load'],
+ paste:['کد ذخیره را اینجا بچسبان یا فایل را انتخاب کن:','Paste your save code or choose a file:'],daily:['پاداش روزانه','Daily Reward'],streak:['روز متوالی','day streak'],claim:['دریافت','Claim'],
+ daily_txt:['به آزمایشگاه خوش برگشتی!','Welcome back to the lab!'],world_unlocked:['دنیای جدید باز شد: ','New world unlocked: '],ach_unlocked:['🏅 دستاورد جدید: ','🏅 Achievement: '],
+ finale_t:['تبریک! تو استاد بزرگ شیمی شدی!','Congratulations, Grandmaster of Chemistry!'],finale_d:['تمام ۱۱۸ عنصر جدول تناوبی را آموختی و کل جدول را از حافظه چیدی.','You learned all 118 elements and built the whole table from memory.'],
+ celebrate:['جشن بگیر!','Celebrate!'],prev:['قبلی','Back'],nextb:['بعدی','Next'],done:['شروع بازی','Start playing'],skip:['رد شدن','Skip'],
+ complete_prev:['ابتدا مرحله قبل را کامل کن','Complete the previous level first'],elements:['عنصر','elements'],levels:['مرحله','levels'],
+ timeup:['زمان تمام شد!','Time up!'],review_mode:['حالت مرور','Review mode'],grand_best:['بهترین آزمون بزرگ','Best grand exam'],stars:['ستاره','Stars'],levels_done:['مراحل کامل‌شده','Levels done'],
+ to_map:['نقشه','Map'],again:['دوباره','Again'],theme_neon:['نئون','Neon'],theme_aurora:['شفق','Aurora'],theme_sunset:['غروب','Sunset'],theme_matrix:['ماتریکس','Matrix'],theme_royal:['سلطنتی','Royal'],
+ it_hint:['راهنما: حذف گزینه‌های غلط یا نشان دادن پاسخ','Hint: remove wrong options or reveal'],it_time:['۱۰ ثانیه زمان اضافه','+10 seconds'],it_heart:['یک جان اضافه در مرحله','+1 heart in a level'],
+ inv:['موجودی','Owned'],gameover_heart:['جان‌هایت تمام شد!','Out of hearts!'],grand_fail:['برای قبولی حداقل ۷۰٪ دقت لازم است.','You need at least 70% accuracy to pass.'],
+ boss_intro:['باس فایت! ترکیبی از همه بازی‌ها','Boss fight! A mix of all games'],
+ tut1t:['به ماجراجویی عناصر خوش آمدی!','Welcome to Element Quest!'],tut1d:['با گذر از ۱۸ دنیا، هر ۱۱۸ عنصر جدول تناوبی را یاد می‌گیری و در پایان کل جدول را از حافظه می‌چینی.','Travel through 18 worlds, learn all 118 elements and finally build the whole table from memory.'],
+ tut2t:['نقشه ماجراجویی','Adventure Map'],tut2d:['هر دنیا چند مرحله و در پایان یک باس فایت دارد. هر مرحله با کامل شدن قبلی باز می‌شود. ۱ تا ۳ ستاره بگیر!','Each world has levels and a final boss. Levels unlock one by one. Earn 1–3 stars!'],
+ tut3t:['مینی‌گیم‌های متنوع','Varied Mini-games'],tut3d:['کارت حافظه، کوییز سریع، کشیدن و رها کردن، باران عناصر، جدول خالی، حدس از سرنخ و مرتب‌سازی!','Memory, speed quiz, drag & drop, element rain, blank table, clues and sorting!'],
+ tut4t:['جدول تناوبی زنده','Living Periodic Table'],tut4d:['هر عنصری که یاد بگیری با درخشش در جدول روشن می‌شود. روی هر عنصر بزن تا کارت اطلاعاتش را ببینی.','Every element you learn lights up. Tap any element for its info card.'],
+ tut5t:['مرور، سکه و جایزه','Review, Coins & Rewards'],tut5d:['هر روز مرور کن تا رشته روزهایت ادامه یابد. با سکه‌ها راهنما، زمان، جان، تم و آواتار بخر!','Review daily to keep your streak. Spend coins on hints, time, hearts, themes and avatars!'],
+ hearts_lbl:['جان','Hearts']
+};
+const t=k=>{const v=I18N[k];return v?v[S.settings.lang==='en'?1:0]:k;};
+
+/* =====================================================================
+   4) STATE / SAVE
+   ===================================================================== */
+const KEY='elementQuest_save_v1';
+function defState(){return{name:'',coins:100,xp:0,coinsEarned:0,inv:{hint:3,time:2,heart:1},themes:['neon'],theme:'neon',avatars:['🧪'],avatar:'🧪',
+  learned:[],fresh:[],stats:{},levels:{},ach:[],streak:0,lastLogin:'',lastReview:'',reviews:0,maxCombo:0,three:false,bossWins:0,bought:false,grandBest:0,finished:false,tutorial:false,
+  settings:{sound:true,music:false,mode:'dark',lang:'fa'}};}
+function deepMerge(a,b){for(const k in b){const v=b[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))deepMerge(a[k],v);else a[k]=v;}return a;}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==='object')return deepMerge(defState(),d);}catch(e){}return defState();}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* =====================================================================
+   5) UTILITIES
+   ===================================================================== */
+const $=(s,r=document)=>r.querySelector(s);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const isFa=()=>S.settings.lang!=='en';
+const num=n=>isFa()?String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):String(n);
+const pctS=n=>num(n)+(isFa()?'٪':'%');
+const nm=e=>isFa()?e.fa:e.en;
+const wn=w=>w?(isFa()?w.fa:w.en):'';
+const catN=k=>isFa()?CAT[k].fa:CAT[k].en;
+const stN=k=>isFa()?ST[k].fa:ST[k].en;
+const massS=e=>num(e.mass.includes('.')?e.mass:'['+e.mass+']');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const today=()=>dstr(new Date());
+const yesterday=()=>dstr(new Date(Date.now()-864e5));
+const isLearned=e=>S.learned.includes(e.z);
+const learnedEls=()=>EL.filter(isLearned);
+function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),2900);}
+
+/* =====================================================================
+   6) SPACED REPETITION (Leitner boxes)
+   ===================================================================== */
+const IV=[0,4*36e5,864e5,3*864e5,7*864e5,16*864e5];
+function rec(e,ok){const s=S.stats[e.z]||(S.stats[e.z]={c:0,w:0,b:0,d:0});if(ok){s.c++;s.b=Math.min(5,s.b+1);}else{s.w++;s.b=0;}s.d=Date.now()+IV[s.b];}
+function accOf(e){const s=S.stats[e.z];return s&&(s.c+s.w)?s.c/(s.c+s.w):null;}
+function weight(e){const s=S.stats[e.z];if(!s)return 3;return 1+s.w*2/(1+s.c*.5)+(s.b===0?2:0)+(s.d<=Date.now()?1.5:0);}
+function wpick(arr,n){const pool=arr.slice(),out=[];while(out.length<n&&pool.length){const tot=pool.reduce((a,e)=>a+weight(e),0);let r=Math.random()*tot,i=0;for(;i<pool.length;i++){r-=weight(pool[i]);if(r<=0)break;}out.push(pool.splice(Math.min(i,pool.length-1),1)[0]);}return out;}
+const dueEls=()=>learnedEls().filter(e=>{const s=S.stats[e.z];return !s||s.d<=Date.now();});
+const weakEls=()=>learnedEls().filter(e=>{const s=S.stats[e.z];return s&&s.c+s.w>=2&&s.c/(s.c+s.w)<.7;}).sort((a,b)=>accOf(a)-accOf(b));
+
+/* =====================================================================
+   7) AUDIO (Web Audio API)
+   ===================================================================== */
+const AU={ctx:null,timer:null,step:0};
+function actx(){if(!AU.ctx){try{AU.ctx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}if(AU.ctx.state==='suspended')AU.ctx.resume();return AU.ctx;}
+function tone(f,d=.12,type='sine',v=.15,delay=0){const c=actx();if(!c)return;const t0=c.currentTime+delay;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+.05);}
+function sfx(k){if(!S.settings.sound)return;
+  switch(k){
+    case'click':tone(700,.05,'triangle',.08);break;
+    case'ok':tone(660,.1,'triangle',.14);tone(990,.14,'triangle',.12,.07);break;
+    case'bad':tone(220,.18,'sawtooth',.08);tone(160,.22,'sawtooth',.07,.08);break;
+    case'win':[523,659,784,1046].forEach((f,i)=>tone(f,.25,'triangle',.13,i*.11));break;
+    case'lose':[392,330,262].forEach((f,i)=>tone(f,.3,'sine',.12,i*.15));break;
+    case'coin':tone(1200,.08,'square',.05);tone(1600,.12,'square',.05,.06);break;
+    case'unlock':[440,554,659,880,1108].forEach((f,i)=>tone(f,.3,'sine',.11,i*.08));break;
+    case'flip':tone(500,.05,'sine',.07);break;
+  }}
+function music(on){clearInterval(AU.timer);AU.timer=null;if(!on)return;const prog=[[220,277,330,440],[196,247,294,392],[175,220,262,349],[196,247,294,370]];
+  AU.timer=setInterval(()=>{if(!S.settings.music||document.hidden||!AU.ctx)return;const ch=prog[Math.floor(AU.step/8)%4];const n=ch[AU.step%4]*(AU.step%8>=4?2:1);tone(n,.45,'triangle',.03);if(AU.step%8===0)tone(ch[0]/2,1.8,'sine',.045);AU.step++;},300);}
+
+/* =====================================================================
+   8) BACKGROUND (particles + floating atoms) & FIREWORKS
+   ===================================================================== */
+const BG={c:$('#bg'),x:null,p:[],a:[],col:['#22d3ee','#e879f9']};
+function readCols(){const cs=getComputedStyle(document.documentElement);BG.col=[cs.getPropertyValue('--a1').trim()||'#22d3ee',cs.getPropertyValue('--a2').trim()||'#e879f9'];}
+function bgInit(){BG.x=BG.c.getContext('2d');const rs=()=>{BG.c.width=innerWidth*devicePixelRatio;BG.c.height=innerHeight*devicePixelRatio;FX.c.width=BG.c.width;FX.c.height=BG.c.height;};rs();addEventListener('resize',rs);
+  const W=()=>BG.c.width,H=()=>BG.c.height;
+  for(let i=0;i<55;i++)BG.p.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,vx:(Math.random()-.5)*.0003,vy:(Math.random()-.5)*.0003,k:rnd(2)});
+  for(let i=0;i<7;i++)BG.a.push({x:Math.random(),y:Math.random(),s:Math.random()*20+18,vx:(Math.random()-.5)*.00025,vy:(Math.random()-.5)*.00025,ph:Math.random()*6,sp:Math.random()*.8+.4,k:rnd(2)});
+  let last=performance.now();
+  (function loop(now){const dt=Math.min(50,now-last);last=now;const x=BG.x,w=W(),h=H(),d=devicePixelRatio;x.clearRect(0,0,w,h);
+    if(!document.hidden){
+      BG.p.forEach(p=>{p.x=(p.x+p.vx*dt+1)%1;p.y=(p.y+p.vy*dt+1)%1;x.beginPath();x.fillStyle=BG.col[p.k];x.globalAlpha=.55;x.arc(p.x*w,p.y*h,p.r*d,0,7);x.fill();});
+      BG.a.forEach(a=>{a.x=(a.x+a.vx*dt+1.2)%1.2-.1;a.y=(a.y+a.vy*dt+1.2)%1.2-.1;a.ph+=dt*.001*a.sp;const cx=a.x*w,cy=a.y*h,s=a.s*d;x.globalAlpha=.22;x.strokeStyle=BG.col[a.k];x.lineWidth=1*d;
+        for(let o=0;o<3;o++){const rot=o*Math.PI/3;x.beginPath();x.ellipse(cx,cy,s,s*.35,rot,0,7);x.stroke();const ang=a.ph*(1+o*.3)+o;const ex=Math.cos(ang)*s,ey=Math.sin(ang)*s*.35;x.globalAlpha=.6;x.fillStyle=BG.col[1-a.k];x.beginPath();x.arc(cx+ex*Math.cos(rot)-ey*Math.sin(rot),cy+ex*Math.sin(rot)+ey*Math.cos(rot),2.2*d,0,7);x.fill();x.globalAlpha=.22;}
+        x.globalAlpha=.5;x.fillStyle=BG.col[a.k];x.beginPath();x.arc(cx,cy,3.5*d,0,7);x.fill();});
+      x.globalAlpha=1;}
+    requestAnimationFrame(loop);})(last);}
+const FX={c:$('#fx'),x:null,p:[],run:false,until:0};
+function fireworks(sec=3){FX.x=FX.x||FX.c.getContext('2d');FX.until=Math.max(FX.until,performance.now()+sec*1000);if(FX.run)return;FX.run=true;let lastB=0;
+  const cols=['#22d3ee','#e879f9','#fbbf24','#34d399','#f87171','#a78bfa','#fff'];
+  (function loop(now){const x=FX.x,w=FX.c.width,h=FX.c.height;x.clearRect(0,0,w,h);
+    if(now<FX.until&&now-lastB>260){lastB=now;const bx=w*(.15+Math.random()*.7),by=h*(.12+Math.random()*.4),c=cols[rnd(cols.length)];for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,sp=(Math.random()*4+1.5)*devicePixelRatio;FX.p.push({x:bx,y:by,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,c});}if(S.settings.sound)tone(200+Math.random()*200,.25,'sine',.05);}
+    FX.p.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06*devicePixelRatio;p.vx*=.985;p.l-=.013;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.2*devicePixelRatio,0,7);x.fill();});
+    FX.p=FX.p.filter(p=>p.l>0);x.globalAlpha=1;
+    if(FX.p.length||now<FX.until)requestAnimationFrame(loop);else{FX.run=false;x.clearRect(0,0,w,h);}})(performance.now());}
+
+/* =====================================================================
+   9) PLAYER LEVEL / TITLES
+   ===================================================================== */
+const TITLES=[['شاگرد آزمایشگاه','Lab Apprentice'],['کارآموز شیمی','Chemistry Intern'],['دستیار پژوهشگر','Research Assistant'],['پژوهشگر جوان','Junior Researcher'],['شیمیدان','Chemist'],['شیمیدان ارشد','Senior Chemist'],['دانشمند','Scientist'],['استاد شیمی','Chemistry Master'],['استاد بزرگ شیمی','Grandmaster of Chemistry']];
+const lvlOf=xp=>Math.floor(Math.sqrt(xp/150))+1;
+const lvlXp=l=>150*(l-1)*(l-1);
+function titleOf(xp,finished){let i=Math.min(7,Math.floor((lvlOf(xp)-1)/3));if(finished)i=8;return TITLES[i][isFa()?0:1];}
+
+/* =====================================================================
+   10) ACHIEVEMENTS
+   ===================================================================== */
+const ACH=[
+ ['first','🎯','اولین قدم','First Step','یک مرحله را کامل کن','Complete a level',s=>Object.keys(s.levels).length>0],
+ ['three','⭐','بی‌نقص','Flawless','در یک مرحله ۳ ستاره بگیر','Get 3 stars in a level',s=>s.three],
+ ['combo10','🔥','زنجیره طلایی','Golden Chain','به کمبوی ۱۰ برس','Reach a 10 combo',s=>s.maxCombo>=10],
+ ['combo25','🌪️','طوفان ترکیب','Combo Storm','به کمبوی ۲۵ برس','Reach a 25 combo',s=>s.maxCombo>=25],
+ ['l10','🔟','کاشف کوچک','Little Explorer','۱۰ عنصر یاد بگیر','Learn 10 elements',s=>s.learned.length>=10],
+ ['l50','🧭','کاشف بزرگ','Great Explorer','۵۰ عنصر یاد بگیر','Learn 50 elements',s=>s.learned.length>=50],
+ ['l118','🌈','جدول کامل','Full Table','هر ۱۱۸ عنصر را یاد بگیر','Learn all 118 elements',s=>s.learned.length>=118],
+ ['boss','👹','شکارچی باس','Boss Hunter','یک باس را شکست بده','Defeat a boss',s=>s.bossWins>0],
+ ['boss5','🐲','اژدهاکُش','Dragon Slayer','۵ باس را شکست بده','Defeat 5 bosses',s=>s.bossWins>=5],
+ ['streak3','📅','پیوسته','Consistent','۳ روز متوالی بازی کن','3-day streak',s=>s.streak>=3],
+ ['streak7','🗓️','خستگی‌ناپذیر','Unstoppable','۷ روز متوالی بازی کن','7-day streak',s=>s.streak>=7],
+ ['rich','💰','گنج‌اندوز','Treasure Hoarder','در مجموع ۵۰۰ سکه کسب کن','Earn 500 coins total',s=>s.coinsEarned>=500],
+ ['rev5','🔁','مرورگر پرتلاش','Diligent Reviewer','۵ مرور کامل کن','Complete 5 reviews',s=>s.reviews>=5],
+ ['shop','🛍️','مشتری ویژه','Shopper','از فروشگاه خرید کن','Buy from the shop',s=>s.bought],
+ ['grand','🧠','حافظه الماسی','Diamond Memory','آزمون بزرگ جدول را بگذران','Pass the grand table exam',s=>s.finished]
+];
+WORLDS.forEach((w,i)=>ACH.push(['w'+i,w.icon,MASTER[i][0],MASTER[i][1],'دنیای «'+w.fa+'» را کامل کن','Complete “'+w.en+'”',s=>!!s.levels[i+'-'+(w.levels.length-1)]]));
+function checkAch(){ACH.forEach(a=>{if(!S.ach.includes(a[0])&&a[6](S)){S.ach.push(a[0]);S.coins+=25;S.coinsEarned+=25;toast(t('ach_unlocked')+(isFa()?a[2]:a[3])+' (+25🪙)');sfx('unlock');}});save();renderTop();}
+
+/* =====================================================================
+   11) PROGRESS HELPERS
+   ===================================================================== */
+const lk=(wi,li)=>wi+'-'+li;
+const starsOf=(wi,li)=>S.levels[lk(wi,li)]||0;
+const worldDone=wi=>starsOf(wi,WORLDS[wi].levels.length-1)>0;
+const worldOpen=wi=>wi===0||worldDone(wi-1);
+const levelOpen=(wi,li)=>worldOpen(wi)&&(li===0||starsOf(wi,li-1)>0);
+function firstOpenWorld(){for(let i=0;i<WORLDS.length;i++){if(worldOpen(i)&&!worldDone(i))return i;}return WORLDS.length-1;}
+
+/* =====================================================================
+   12) TABLE RENDERING HELPERS
+   ===================================================================== */
+function tile(e,o={}){const on=o.force||isLearned(e);
+  return `<div class="cell ${on?'on':'off'} ${o.pop?'pop':''} ${o.ignite?'ignite':''}" data-i="${e.z}" style="--c:${CAT[e.cat].c};${o.delay?'animation-delay:'+o.delay+'s':''}"><span class="z">${e.z}</span><b>${on||o.showSym?e.sym:'?'}</b><span class="n">${on?nm(e):''}</span></div>`;}
+function miniTable(rows,fn){let h='';rows.forEach(r=>{for(let c=1;c<=18;c++){const e=GRID[r+'-'+c];h+=e?fn(e):'<div class="cell void"></div>';}});return `<div class="ptable mini">${h}</div>`;}
+function fullTable(fn){let h='';for(let r=1;r<=10;r++){if(r===8){h+='<div class="gap"></div>';continue;}for(let c=1;c<=18;c++){const e=GRID[r+'-'+c];if(e)h+=fn(e);else if((r===6||r===7)&&c===3)h+=`<div class="cell ph">${r===6?'57–71':'89–103'}</div>`;else h+='<div class="cell void"></div>';}}return `<div class="ptable full">${h}</div>`;}
+function infoCard(e,force){const on=force||isLearned(e);
+  if(!on){const w=WORLDS.find(w=>w.elements&&w.elements.includes(e));return `<div class="icard locked"><div class="isym off"><span>${e.z}</span><b>${e.sym}</b></div><p>🔒 ${t('info_locked').replace('{w}',wn(w))}</p></div>`;}
+  const a=accOf(e);
+  return `<div class="icard" style="--c:${CAT[e.cat].c}"><div class="itop"><div class="isym"><span>${e.z}</span><b>${e.sym}</b><small>${e.mass}</small></div><div><h2>${e.fa}</h2><h3>${e.en}</h3><span class="tag">${catN(e.cat)}</span></div></div>
+  <div class="igrid"><div><small>${t('atomic_no')}</small><b>${num(e.z)}</b></div><div><small>${t('mass')}</small><b>${massS(e)}</b></div><div><small>${t('state')}</small><b>${stN(e.state)}</b></div><div><small>${t('period')}</small><b>${num(e.period)}</b></div><div><small>${t('group')}</small><b>${e.group?num(e.group):'f'}</b></div><div><small>${t('your_acc')}</small><b>${a==null?'—':pctS(Math.round(a*100))}</b></div></div>
+  <p><b>🛠️ ${t('use')}:</b> ${e.use}</p><p><b>💡 ${t('fact')}:</b> ${e.fact}</p></div>`;}
+function showInfo(z){const e=EL[z-1];if(!e)return;sfx('click');modal(infoCard(e)+`<div class="row center" style="margin-top:14px"><button class="btn ghost" data-close>${t('close')}</button></div>`);}
+
+/* =====================================================================
+   13) MODAL
+   ===================================================================== */
+function modal(html,onClose){const m=$('#modal');m.innerHTML=`<div class="mbox glass">${html}</div>`;m.classList.add('show');m._onClose=onClose||null;}
+function closeModal(){const m=$('#modal');if(!m.classList.contains('show'))return;m.classList.remove('show');const f=m._onClose;m._onClose=null;m.innerHTML='';if(f)f();}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal();});
+
+/* =====================================================================
+   14) TOP BAR & SETTINGS APPLY
+   ===================================================================== */
+function renderTop(){
+  $('#brandName').textContent=t('app');
+  const l=lvlOf(S.xp);
+  $('#pLvl').innerHTML=`${S.avatar} ${num(l)}`;
+  $('#pCoins').innerHTML=`🪙 ${num(S.coins)}`;
+  $('#pStreak').innerHTML=`🔥 ${num(S.streak)}`;
+  $('#bSound').textContent=S.settings.sound?'🔊':'🔇';
+  $('#bMode').textContent=S.settings.mode==='dark'?'🌙':'☀️';
+  $('#bLang').textContent=isFa()?'EN':'فا';
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
+}
+function applySettings(){const h=document.documentElement;h.lang=isFa()?'fa':'en';h.dir=isFa()?'rtl':'ltr';h.dataset.mode=S.settings.mode;h.dataset.theme=S.theme;document.title=t('app')+' | Element Quest';readCols();renderTop();music(S.settings.music);}
+
+/* =====================================================================
+   15) SCREEN ROUTER
+   ===================================================================== */
+let SCREEN='menu',curW=0;
+function go(scr){if(G&&scr!=='game'){G.over=true;G=null;}SCREEN=scr;document.body.classList.toggle('ingame',scr==='game');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('act',b.dataset.go===scr));
+  const R={menu:rMenu,map:rMap,table:rTable,review:rReview,shop:rShop,ach:rAch,board:rBoard,settings:rSettings};
+  if(R[scr]){$('#app').innerHTML=`<div class="screen">${R[scr]()}</div>`;(AFTER[scr]||(()=>{}))();}
+  scrollTo({top:0,behavior:'smooth'});renderTop();}
+const AFTER={};
+
+/* ---------- MENU ---------- */
+function rMenu(){const n=S.learned.length,pct=Math.round(n/118*100),l=lvlOf(S.xp),x0=lvlXp(l),x1=lvlXp(l+1);const due=dueEls().length;
+  return `<div class="hero"><div class="logo-atom"><span class="nuc"></span><i></i><i></i><i></i></div><h1 class="glow-t">${t('app')}</h1><p class="mu">${t('tagline')}</p></div>
+  <div class="pcard glass"><div class="av">${S.avatar}</div><div class="pinfo"><b>${esc(S.name||t('you'))}</b><small>${t('level')} ${num(l)} · ${titleOf(S.xp,S.finished)}</small><div class="xbar"><i style="width:${Math.min(100,(S.xp-x0)/(x1-x0)*100)}%"></i></div><small>${num(n)}/${num(118)} ${t('elements')} ${t('learned')}</small></div><div class="ring" style="--p:${pct}"><span>${pctS(pct)}</span></div></div>
+  <div class="mgrid">
+   <button class="mbtn big" data-go="map">🗺️<span>${t('play')}</span></button>
+   <button class="mbtn" data-go="table">🧬<span>${t('table')}</span></button>
+   <button class="mbtn" data-go="review">🔁<span>${t('review')}</span>${due&&n>=4&&S.lastReview!==today()?`<i class="badge">${num(due)}</i>`:''}</button>
+   <button class="mbtn" data-go="shop">🛒<span>${t('shop')}</span></button>
+   <button class="mbtn" data-go="ach">🏅<span>${t('ach')}</span><i class="badge" style="background:var(--gold);color:#000">${num(S.ach.length)}</i></button>
+   <button class="mbtn" data-go="board">🏆<span>${t('board')}</span></button>
+   <button class="mbtn" data-go="settings">⚙️<span>${t('settings')}</span></button>
+   <button class="mbtn" id="tutBtn">🎓<span>${t('tutorial')}</span></button>
+  </div>`;}
+AFTER.menu=()=>{$('#tutBtn').onclick=()=>tutorial();};
+
+/* ---------- MAP ---------- */
+function rMap(){const w=WORLDS[curW],wc=CAT[w.cat].c;
+  const strip=WORLDS.map((x,i)=>{const done=worldDone(i),open=worldOpen(i);return `<button class="wbtn ${i===curW?'act':''} ${open?'':'lock'}" style="--wc:${CAT[x.cat].c}" data-w="${i}">${open?x.icon:'🔒'}<small>${num(i+1)}${done?' ✓':''}</small></button>`;}).join('');
+  const tot=w.levels.reduce((a,_,i)=>a+starsOf(curW,i),0);
+  const chips=w.elements?`<div class="echips">${w.elements.map(e=>`<span class="${isLearned(e)?'on':''}" style="--c:${CAT[e.cat].c}">${e.sym}</span>`).join('')}</div>`:'';
+  const N=w.levels.length,H=N*104+60;
+  const pts=w.levels.map((_,i)=>({x:50+Math.sin(i*1.15)*30,y:56+i*104}));
+  let d=`M ${pts[0].x} ${pts[0].y}`;for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i];d+=` C ${p.x} ${(p.y+q.y)/2}, ${q.x} ${(p.y+q.y)/2}, ${q.x} ${q.y}`;}
+  let curIdx=-1;w.levels.forEach((_,i)=>{if(curIdx<0&&levelOpen(curW,i)&&!starsOf(curW,i))curIdx=i;});
+  const nodes=w.levels.map((L,i)=>{const s=starsOf(curW,i),open=levelOpen(curW,i);const cls=[L.boss?'boss':'',s?'done':'',open?'':'lock',i===curIdx?'cur':''].join(' ');
+    return `<button class="node ${cls}" style="left:${pts[i].x}%;top:${pts[i].y}px;--wc:${wc}" data-lv="${i}"><span class="tl">${t('g_'+L.type)}</span>${open?TICON[L.type]:'🔒'}<small>${num(i+1)}</small><span class="nst">${open?'★'.repeat(s)+'☆'.repeat(3-s):''}</span></button>`;}).join('');
+  return `<h2 class="st">🗺️ ${t('map')}</h2><div class="wstrip" id="wstrip">${strip}</div>
+  <div class="glass whead" style="--wc:${wc}"><div class="wi">${w.icon}</div><div style="flex:1;min-width:180px"><small class="mu">${t('world')} ${num(curW+1)} / ${num(18)}</small><h3>${wn(w)}</h3>${chips}</div><div class="pill">⭐ ${num(tot)}/${num(N*3)}</div></div>
+  ${worldOpen(curW)?'':`<p class="inst">🔒 ${t('locked')}</p>`}
+  <div class="path" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="${wc}" stroke-opacity=".45" stroke-width="4" stroke-dasharray="8 8" vector-effect="non-scaling-stroke"/></svg>${nodes}</div>`;}
+AFTER.map=()=>{const a=$('.wbtn.act');if(a)a.scrollIntoView({inline:'center',block:'nearest'});
+  document.querySelectorAll('.wbtn').forEach(b=>b.onclick=()=>{curW=+b.dataset.w;sfx('click');go('map');});
+  document.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const li=+b.dataset.lv;if(!levelOpen(curW,li)){toast(t('complete_prev'));sfx('bad');return;}sfx('click');startLevel(curW,li);});};
+
+/* ---------- TABLE ---------- */
+function rTable(){const n=S.learned.length,pct=Math.round(n/118*100);let k=0;
+  return `<div class="shead"><h2 class="st">🧬 ${t('table')}</h2><div class="pbar"><i style="width:${pct}%"></i></div><small class="mu">${num(n)}/${num(118)} ${t('learned')} — ${pctS(pct)}</small></div>
+  <div class="glass tblwrap">${fullTable(e=>{const f=S.fresh.includes(e.z);return tile(e,{showSym:true,ignite:f,delay:f?(k++)*.15:0});})}</div>
+  <div class="legend">${Object.keys(CAT).map(c=>`<span><i style="background:${CAT[c].c}"></i>${catN(c)}</span>`).join('')}</div>
+  ${S.finished?`<div class="row center"><button class="btn" id="celebBtn">🎆 ${t('celebrate')}</button></div>`:''}`;}
+AFTER.table=()=>{if(S.fresh.length){setTimeout(()=>sfx('unlock'),300);S.fresh=[];save();}const c=$('#celebBtn');if(c)c.onclick=()=>{fireworks(5);sfx('win');};};
+
+/* ---------- REVIEW ---------- */
+function rReview(){const ln=learnedEls(),due=dueEls(),weak=weakEls();let c=0,w=0;Object.values(S.stats).forEach(s=>{c+=s.c;w+=s.w;});
+  return `<h2 class="st">🔁 ${t('review')}</h2><p class="inst">${t('sr_info')}</p>
+  <div class="revs"><div class="glass"><b>${num(ln.length)}</b><small>${t('learned')}</small></div><div class="glass"><b>${num(due.length)}</b><small>${t('due')}</small></div><div class="glass"><b>${num(weak.length)}</b><small>${t('weak')}</small></div><div class="glass"><b>${c+w?pctS(Math.round(c/(c+w)*100)):'—'}</b><small>${t('overall')}</small></div></div>
+  <div class="row center" style="margin-bottom:16px">${S.lastReview===today()?`<span class="pill">${t('review_done')}</span>`:''}<button class="btn" id="revBtn">▶️ ${t('start_review')}</button><button class="btn ghost" id="weakBtn">🎯 ${t('practice_weak')}</button></div>
+  <div class="glass pad"><h3 style="margin-bottom:8px">⚠️ ${t('weak')}</h3>${weak.length?`<div class="weak">${weak.map(e=>`<div style="text-align:center">${tile(e)}<small class="mu">${pctS(Math.round(accOf(e)*100))}</small></div>`).join('')}</div>`:`<p class="mu">${t('no_weak')}</p>`}</div>`;}
+AFTER.review=()=>{$('#revBtn').onclick=()=>startReview(false);$('#weakBtn').onclick=()=>startReview(true);};
+
+/* ---------- SHOP ---------- */
+const SHOP={items:[['hint','💡',50],['time','⏱️',40],['heart','❤️',60]],themes:[['neon',0,'#22d3ee','#e879f9'],['aurora',150,'#34d399','#a78bfa'],['sunset',150,'#fb923c','#f472b6'],['matrix',150,'#a3e635','#22c55e'],['royal',200,'#fbbf24','#818cf8']],avatars:['🧪','🧑‍🔬','👩‍🔬','🤖','🦊','🐉','👽','🧙','🦉','🐱','🚀','⚛️']};
+function rShop(){
+  return `<h2 class="st">🛒 ${t('shop')} <span class="pill">🪙 ${num(S.coins)}</span></h2>
+  <h3>${t('items')}</h3><div class="sgrid">${SHOP.items.map(([id,ic,p])=>`<div class="glass sitem"><div class="ic">${ic}</div><b>${t(id)}</b><small class="mu">${t('it_'+id)}</small><small>${t('inv')}: ${num(S.inv[id])}</small><button class="btn" data-buy="i:${id}:${p}">${t('buy')} 🪙${num(p)}</button></div>`).join('')}</div>
+  <h3>${t('themes')}</h3><div class="sgrid">${SHOP.themes.map(([id,p,c1,c2])=>{const own=S.themes.includes(id),act=S.theme===id;return `<div class="glass sitem"><div class="sw" style="background:linear-gradient(90deg,${c1},${c2})"></div><b>${t('theme_'+id)}</b><button class="btn ${own?'ghost':''}" data-buy="t:${id}:${p}" ${act?'disabled':''}>${act?t('selected'):own?t('usebtn'):t('buy')+' 🪙'+num(p)}</button></div>`;}).join('')}</div>
+  <h3>${t('avatars')}</h3><div class="sgrid">${SHOP.avatars.map((a,i)=>{const p=i?80:0,own=S.avatars.includes(a),act=S.avatar===a;return `<div class="glass sitem"><div class="ic">${a}</div><button class="btn ${own?'ghost':''}" data-buy="a:${i}:${p}" ${act?'disabled':''}>${act?t('selected'):own?t('usebtn'):t('buy')+' 🪙'+num(p)}</button></div>`;}).join('')}</div>`;}
+AFTER.shop=()=>{document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const[k,id,ps]=b.dataset.buy.split(':');const p=+ps;
+  const pay=()=>{if(S.coins<p){toast(t('not_enough'));sfx('bad');return false;}S.coins-=p;S.bought=S.bought||p>0;sfx('coin');toast(t('bought'));return true;};
+  if(k==='i'){if(!pay())return;S.inv[id]++;}
+  else if(k==='t'){if(!S.themes.includes(id)){if(!pay())return;S.themes.push(id);}S.theme=id;applySettings();}
+  else{const a=SHOP.avatars[+id];if(!S.avatars.includes(a)){if(!pay())return;S.avatars.push(a);}S.avatar=a;}
+  save();checkAch();go('shop');});};
+
+/* ---------- ACHIEVEMENTS ---------- */
+function rAch(){return `<h2 class="st">🏅 ${t('ach')} <span class="pill">${num(S.ach.length)}/${num(ACH.length)}</span></h2><div class="agrid">${ACH.map(a=>{const got=S.ach.includes(a[0]);return `<div class="glass aitem ${got?'got':'lock'}"><div class="ic">${a[1]}</div><b>${isFa()?a[2]:a[3]}</b><small>${isFa()?a[4]:a[5]}</small></div>`;}).join('')}</div>`;}
+
+/* ---------- LEADERBOARD ---------- */
+const BOTS=[['نیلوفر','Niloofar','👩‍🔬',42000],['ربات اتمی','Atom Bot','🤖',26000],['کیان','Kian','🦊',15000],['سارا','Sara','🦉',8000],['آرمان','Arman','🐉',3500],['مهسا','Mahsa','🐱',1200],['پویا','Pouya','🚀',300]];
+function rBoard(){const list=BOTS.map(b=>({n:isFa()?b[0]:b[1],a:b[2],xp:b[3],me:false})).concat([{n:S.name||t('you'),a:S.avatar,xp:S.xp,me:true}]).sort((a,b)=>b.xp-a.xp);
+  const stars=Object.values(S.levels).reduce((a,b)=>a+b,0);const medal=['🥇','🥈','🥉'];
+  return `<h2 class="st">🏆 ${t('board')}</h2>
+  <div class="revs"><div class="glass"><b>${num(Object.keys(S.levels).length)}</b><small>${t('levels_done')}</small></div><div class="glass"><b>${num(stars)}</b><small>${t('stars')}</small></div><div class="glass"><b>${S.grandBest?pctS(S.grandBest):'—'}</b><small>${t('grand_best')}</small></div><div class="glass"><b>${num(S.maxCombo)}</b><small>${t('maxcombo')}</small></div></div>
+  <div class="lb">${list.map((r,i)=>`<div class="glass lbr ${r.me?'me':''}"><div class="rk">${medal[i]||num(i+1)}</div><div class="av">${r.a}</div><div class="nm"><b>${esc(r.n)}</b><small>${t('level')} ${num(lvlOf(r.xp))} · ${titleOf(r.xp,r.me&&S.finished)}</small></div><b>${num(r.xp)} XP</b></div>`).join('')}</div>`;}
+
+/* ---------- SETTINGS ---------- */
+function rSettings(){const tg=(id,on)=>`<button class="tog ${on?'on':''}" id="${id}"></button>`;
+  return `<h2 class="st">⚙️ ${t('settings')}</h2><div class="setl">
+  <div class="glass setr" style="flex-direction:column;align-items:stretch"><label>${t('name')}</label><input class="inp" id="nameIn" maxlength="20" value="${esc(S.name)}"></div>
+  <div class="glass setr"><span>🔊 ${t('sound')}</span>${tg('tgS',S.settings.sound)}</div>
+  <div class="glass setr"><span>🎵 ${t('music')}</span>${tg('tgM',S.settings.music)}</div>
+  <div class="glass setr"><span>☀️ ${t('lightmode')}</span>${tg('tgL',S.settings.mode==='light')}</div>
+  <div class="glass setr"><span>🌐 ${t('lang')}</span><div class="row"><button class="btn ${isFa()?'':'ghost'}" id="lfa">فارسی</button><button class="btn ${isFa()?'ghost':''}" id="len">English</button></div></div>
+  <div class="glass setr"><span>💾</span><div class="row"><button class="btn ghost" id="expB">📤 ${t('export')}</button><button class="btn ghost" id="impB">📥 ${t('import')}</button></div></div>
+  <div class="glass setr"><span>🎓 ${t('tutorial')}</span><button class="btn ghost" id="tutB">▶️</button></div>
+  <div class="glass setr"><span style="color:var(--bad)">⚠️ ${t('reset')}</span><button class="btn ghost" id="resB" style="border-color:var(--bad)">🗑️</button></div></div>`;}
+AFTER.settings=()=>{
+  $('#nameIn').oninput=e=>{S.name=e.target.value.slice(0,20);save();};
+  $('#tgS').onclick=()=>{S.settings.sound=!S.settings.sound;save();go('settings');};
+  $('#tgM').onclick=()=>{S.settings.music=!S.settings.music;actx();save();applySettings();go('settings');};
+  $('#tgL').onclick=()=>{S.settings.mode=S.settings.mode==='light'?'dark':'light';save();applySettings();go('settings');};
+  $('#lfa').onclick=()=>{S.settings.lang='fa';save();applySettings();go('settings');};
+  $('#len').onclick=()=>{S.settings.lang='en';save();applySettings();go('settings');};
+  $('#tutB').onclick=()=>tutorial();
+  $('#expB').onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+    modal(`<h3>📤 ${t('export')}</h3><textarea class="inp" id="expT" readonly>${code}</textarea><div class="row center" style="margin-top:10px"><button class="btn" id="cpB">📋 ${t('copy')}</button><button class="btn ghost" id="dlB">⬇️ ${t('download')}</button><button class="btn ghost" data-close>${t('close')}</button></div>`);
+    $('#cpB').onclick=()=>{const ta=$('#expT');ta.select();(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>{document.execCommand('copy');toast(t('copied'));});};
+    $('#dlB').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'}));a.download='element-quest-save.txt';a.click();};};
+  $('#impB').onclick=()=>{modal(`<h3>📥 ${t('import')}</h3><p class="mu" style="margin:6px 0">${t('paste')}</p><textarea class="inp" id="impT"></textarea><input type="file" id="impF" accept=".txt,.json" style="margin:8px 0"><div class="row center"><button class="btn" id="ldB">${t('load')}</button><button class="btn ghost" data-close>${t('close')}</button></div>`);
+    $('#impF').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#impT').value=r.result;};r.readAsText(f);};
+    $('#ldB').onclick=()=>{try{const raw=$('#impT').value.trim();let d;try{d=JSON.parse(decodeURIComponent(escape(atob(raw))));}catch(e){d=JSON.parse(raw);}if(!d||!Array.isArray(d.learned))throw 0;S=deepMerge(defState(),d);save();closeModal();applySettings();toast(t('imported'));go('menu');}catch(e){toast(t('bad_import'));sfx('bad');}};};
+  $('#resB').onclick=()=>{if(confirm(t('confirm_reset'))){localStorage.removeItem(KEY);S=defState();S.tutorial=true;S.lastLogin=today();S.streak=1;save();applySettings();go('menu');}};};
+
+/* =====================================================================
+   16) TUTORIAL & DAILY REWARD
+   ===================================================================== */
+function tutorial(after){const sl=[['👋','tut1'],['🗺️','tut2'],['🎮','tut3'],['🧬','tut4'],['🔁','tut5']];let i=0;
+  const draw=()=>{modal(`<div class="tut"><div class="ic">${sl[i][0]}</div><h3>${t(sl[i][1]+'t')}</h3><p>${t(sl[i][1]+'d')}</p><div class="dots">${sl.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="row center">${i?`<button class="btn ghost" id="tPrev">${t('prev')}</button>`:`<button class="btn ghost" id="tSkip">${t('skip')}</button>`}<button class="btn" id="tNext">${i===sl.length-1?t('done'):t('nextb')}</button></div></div>`,()=>{S.tutorial=true;save();if(after)after();});
+    const p=$('#tPrev'),sk=$('#tSkip');if(p)p.onclick=()=>{i--;sfx('click');draw();};if(sk)sk.onclick=()=>closeModal();
+    $('#tNext').onclick=()=>{sfx('click');if(i===sl.length-1)closeModal();else{i++;draw();}};};
+  draw();}
+function dailyCheck(){const td=today();if(S.lastLogin===td)return;S.streak=S.lastLogin===yesterday()?S.streak+1:1;S.lastLogin=td;const r=20+Math.min(S.streak,10)*5;S.coins+=r;S.coinsEarned+=r;save();
+  modal(`<div class="tut"><div class="ic">🎁</div><h3>${t('daily')}</h3><p>${t('daily_txt')}</p><div class="pill" style="justify-content:center;margin:12px auto;width:max-content;font-size:18px">🔥 ${num(S.streak)} ${t('streak')}</div><h2 style="color:var(--gold);margin:8px">+${num(r)} 🪙</h2><button class="btn" data-close>${t('claim')}</button></div>`,()=>{sfx('coin');renderTop();checkAch();});}
+
+/* =====================================================================
+   17) GAME ENGINE
+   ===================================================================== */
+let G=null;
+function newG(o){return Object.assign({token:Math.random(),hearts:3,maxHearts:3,score:0,combo:0,maxCombo:0,mistakes:0,soft:0,correct:0,paused:false,over:false,ended:false,tick:null,hint:null,addTime:null,key:null,parts:[],pi:0,noHearts:false,diff:0,boss:false,review:false,reviewPool:null,L:{type:'quiz',focus:[]},wi:-1,li:-1},o);}
+function later(fn,ms){const tok=G&&G.token;setTimeout(()=>{if(G&&G.token===tok&&!G.over)fn();},ms);}
+setInterval(()=>{if(G&&!G.paused&&!G.over&&G.tick)G.tick(.1);},100);
+
+/* pool of elements for current level */
+function makePool(base,need,extras){let out=base.length>need?wpick(base,need):base.slice();for(const src of extras){for(const e of shuffle(src)){if(out.length>=need)break;if(!out.includes(e))out.push(e);}}return shuffle(out);}
+function levelBase(){if(G.review)return G.reviewPool;if(G.L.focus.length)return G.L.focus;const w=WORLDS[G.wi];if(w.review){const l=learnedEls();return l.length?l:EL;}return w.elements;}
+function pool(need){const w=WORLDS[G.wi]||{};const we=w.elements||[];return makePool(levelBase(),need,[we.filter(isLearned),learnedEls(),we,EL]);}
+
+/* distractor elements */
+function distract(e,n,filter){const cands=EL.filter(x=>x!==e&&(!filter||filter(x)));const w=WORLDS[G.wi];const near=cands.filter(x=>isLearned(x)||(w&&w.elements&&w.elements.includes(x)));
+  let list=G.diff>=5?shuffle(cands.filter(x=>x.cat===e.cat)).concat(shuffle(near),shuffle(cands)):shuffle(near).concat(shuffle(cands));
+  const out=[];for(const x of list){if(out.length>=n)break;if(!out.includes(x))out.push(x);}return out;}
+const mk=(els,lab,ans)=>shuffle(els.map(x=>({l:lab(x),ok:x===ans})));
+function numOpts(ans,pool){const s=new Set([ans]);let g=0;while(s.size<4&&g++<200)s.add(pool());return shuffle([...s].map(v=>({l:num(v),ok:v===ans})));}
+function makeQ(e,kind){
+  switch(kind){
+    case'sym2name':return{p:t('q_sym2name'),big:e.sym,opts:mk([e,...distract(e,3)],nm,e)};
+    case'name2sym':return{p:t('q_name2sym').replace('{n}',nm(e)),opts:mk([e,...distract(e,3)],x=>x.sym,e)};
+    case'z2sym':return{p:t('q_z2sym').replace('{z}',num(e.z)),opts:mk([e,...distract(e,3)],x=>x.sym+' · '+nm(x),e)};
+    case'sym2z':return{p:t('q_sym2z'),big:e.sym,opts:numOpts(e.z,()=>Math.min(118,Math.max(1,e.z+rnd(13)-6)))};
+    case'period':return{p:t('q_period'),big:e.sym,opts:numOpts(e.period,()=>1+rnd(7))};
+    case'group':return{p:t('q_group'),big:e.sym,opts:numOpts(e.group,()=>Math.min(18,Math.max(1,e.group+rnd(9)-4)))};
+    case'cat':{const ks=shuffle(Object.keys(CAT).filter(k=>k!==e.cat)).slice(0,3).concat(e.cat);return{p:t('q_cat'),big:e.sym,opts:shuffle(ks.map(k=>({l:catN(k),ok:k===e.cat})))};}
+  }}
+function kinds(){if(G.wi===16)return['period','group','z2sym','sym2z','cat'];const d=G.diff,k=['sym2name','name2sym'];if(d>=2)k.push('z2sym','sym2z');if(d>=4)k.push('period','cat');if(d>=6)k.push('group');return k;}
+function pickKind(e){let ks=kinds();if(!e.group)ks=ks.filter(k=>k!=='group');return ks[rnd(ks.length)];}
+
+/* scoring */
+function correct(e,base=100){if(!G||G.over)return;G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);G.correct++;const pts=Math.round(base*(1+Math.min(G.combo-1,10)*.15));G.score+=pts;if(e)rec(e,true);sfx('ok');floatText('+'+num(pts));if(G.combo>=3&&G.combo%3===0)floatText('🔥 '+t('combo')+' ×'+num(G.combo),'gold');hud();}
+function wrong(e,o={}){if(!G||G.over)return;G.combo=0;if(o.soft){G.soft++;}else{G.mistakes++;if(e)rec(e,false);}sfx('bad');const st=$('#stage');if(st){st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake');}
+  if(!o.soft&&!G.noHearts){G.hearts--;if(G.hearts<=0){G.over=true;const g=G;setTimeout(()=>{if(G===g)endLevel(false);},800);}}hud();}
+function floatText(txt,cls){const g=$('.game');if(!g)return;const d=document.createElement('div');d.className='ftxt '+(cls||'');d.textContent=txt;g.appendChild(d);setTimeout(()=>d.remove(),1000);}
+function setTbar(f){const b=$('.tbar');if(!b)return;if(f==null){b.classList.remove('show');return;}b.classList.add('show');const i=b.firstElementChild;i.style.width=Math.max(0,f*100)+'%';i.style.backgroundPosition=(100-f*100)+'% 0';}
+function hud(){if(!G)return;const h=$('#hHearts');if(!h)return;h.innerHTML=G.noHearts?'∞':'❤️'.repeat(Math.max(0,G.hearts))+'🖤'.repeat(Math.max(0,G.maxHearts-G.hearts));
+  $('#hScore').textContent=num(G.score);const c=$('#hCombo');c.textContent=G.combo>1?'×'+num(G.combo):'';c.classList.toggle('hot',G.combo>=5);
+  $('#itHint span').textContent=num(S.inv.hint);$('#itTime span').textContent=num(S.inv.time);$('#itHeart span').textContent=num(S.inv.heart);renderTop();}
+
+/* start level / review */
+function startLevel(wi,li){if(!levelOpen(wi,li))return;const w=WORLDS[wi],L=w.levels[li];
+  const begin=()=>{let parts;if(L.type==='boss')parts=w.review?shuffle(['quiz','clue','blank','sort','fall']).slice(0,4):shuffle(['quiz','clue','sort','memory','blank','drag','fall']).slice(0,3);else parts=[L.type];
+    G=newG({wi,li,L,parts,diff:w.review?(w.final?17:16):wi,boss:L.type==='boss',hearts:L.type==='boss'?4:3});G.maxHearts=G.hearts;renderGame();if(G.boss){banner('👹 '+t('boss_intro'));later(runPart,1100);}else runPart();};
+  if(L.learn)showIntro(w,L,begin);else begin();}
+function startReview(weak){const ln=learnedEls();if(ln.length<4){toast(t('need4'));sfx('bad');return;}
+  let base=weak?weakEls():dueEls();if(weak&&!base.length){toast(t('no_weak'));return;}
+  if(base.length<6)base=base.concat(wpick(ln.filter(e=>!base.includes(e)),Math.min(ln.length,8)-base.length));
+  G=newG({review:true,reviewPool:base,parts:['quiz','clue'],diff:Math.min(16,Math.floor(ln.length/8)),hearts:5});G.maxHearts=5;renderGame();runPart();}
+function showIntro(w,L,begin){SCREEN='intro';document.body.classList.add('ingame');
+  $('#app').innerHTML=`<div class="screen intro"><h2 class="st">${w.icon} ${wn(w)} · ${t('stage')} ${num(w.levels.indexOf(L)+1)}</h2><p class="inst">✨ ${t('new_elements')} — ${TICON[L.type]} ${t('g_'+L.type)}</p>
+  <div class="icards">${L.focus.map((e,i)=>`<div class="glass" style="animation-delay:${i*.12}s">${infoCard(e,true)}</div>`).join('')}</div>
+  <div class="row center"><button class="btn ghost" data-go="map">← ${t('to_map')}</button><button class="btn" id="goBtn">🚀 ${t('lets_go')}</button></div></div>`;
+  $('#goBtn').onclick=()=>{sfx('click');begin();};scrollTo({top:0});}
+function renderGame(){SCREEN='game';document.body.classList.add('ingame');const w=WORLDS[G.wi];
+  const title=G.review?'🔁 '+t('review_mode'):`${w.icon} ${wn(w)} · ${t('stage')} ${num(G.li+1)}`;
+  $('#app').innerHTML=`<div class="game screen"><div class="hud glass"><button class="ib" id="pauseBtn">⏸</button><div class="htitle"><b>${title}</b><small id="gSub"></small></div><div class="hearts" id="hHearts"></div><div class="hstat">⭐ <span id="hScore">0</span></div><div class="hstat combo" id="hCombo"></div></div>
+  <div class="tbar"><i></i></div><div class="items"><button id="itHint">💡 <span></span></button><button id="itTime">⏱️ <span></span></button><button id="itHeart">❤️+ <span></span></button></div><div id="stage" class="stage"></div></div>`;
+  $('#pauseBtn').onclick=pauseGame;
+  $('#itHint').onclick=()=>{if(!G||G.over||G.paused||!G.hint)return;if(S.inv.hint<1){toast(t('no_item'));return;}S.inv.hint--;save();sfx('coin');G.hint();hud();};
+  $('#itTime').onclick=()=>{if(!G||G.over||G.paused||!G.addTime)return;if(S.inv.time<1){toast(t('no_item'));return;}S.inv.time--;save();sfx('coin');G.addTime();floatText('+10s','gold');hud();};
+  $('#itHeart').onclick=()=>{if(!G||G.over||G.paused||G.noHearts||G.hearts>=6)return;if(S.inv.heart<1){toast(t('no_item'));return;}S.inv.heart--;G.hearts++;G.maxHearts=Math.max(G.maxHearts,G.hearts);save();sfx('coin');hud();};
+  hud();scrollTo({top:0});}
+function runPart(){const type=G.parts[G.pi];G.tick=null;G.hint=null;G.addTime=null;G.key=null;setTbar(null);const st=$('#stage');st.innerHTML='';st.className='stage';void st.offsetWidth;st.className='stage enter';
+  $('#gSub').textContent=TICON[type]+' '+t('g_'+type)+(G.parts.length>1?` · ${t('part')} ${num(G.pi+1)}/${num(G.parts.length)}`:'');GAMES[type](st);}
+function partDone(){if(!G||G.over)return;G.pi++;G.tick=null;if(G.pi<G.parts.length){banner(t('nextPart'));later(runPart,1000);}else endLevel(true);}
+function banner(txt){const g=$('.game');if(!g)return;const b=document.createElement('div');b.className='banner';b.innerHTML=`<div>${txt}</div>`;g.appendChild(b);setTimeout(()=>b.remove(),1000);}
+function pauseGame(){if(!G||G.over||G.paused)return;G.paused=true;
+  modal(`<div class="tut"><div class="ic">⏸</div><h3>${t('paused')}</h3><div class="row center" style="margin-top:12px"><button class="btn" data-close>▶️ ${t('resume')}</button><button class="btn ghost" id="pRe">🔄 ${t('restart')}</button><button class="btn ghost" id="pQ">🚪 ${t('quit')}</button></div></div>`,()=>{if(G)G.paused=false;});
+  $('#pRe').onclick=()=>{const g=G;$('#modal')._onClose=null;closeModal();G.over=true;if(g.review)startReview(false);else startLevel(g.wi,g.li);};
+  $('#pQ').onclick=()=>{const g=G;$('#modal')._onClose=null;closeModal();go(g.review?'review':'map');};}
+
+/* shared option rendering for quiz-like games */
+function renderOpts(box,opts,cb){box.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=o.l;b._o=o;b.onclick=()=>{if(!G||G.over||G.paused||box.dataset.done)return;cb(b,o);};box.appendChild(b);});}
+function removeTwo(box){shuffle([...box.children].filter(b=>!b._o.ok&&!b.disabled)).slice(0,2).forEach(b=>{b.disabled=true;b.classList.add('gone');});}
+function choose(btn,o,e,box,next){if(box.dataset.done)return;box.dataset.done='1';G.tick=null;setTbar(null);
+  [...box.children].forEach(b=>{b.disabled=true;if(b._o.ok)b.classList.add('right');});
+  if(o&&o.ok)correct(e);else{if(btn)btn.classList.add('wrongb');else floatText(t('timeup'),'red');wrong(e);}
+  later(next,o&&o.ok?700:1300);}
+
+/* ================== MINI-GAMES ================== */
+const GAMES={};
+
+/* 1) Memory cards */
+GAMES.memory=st=>{const els=pool(G.diff<3?5:6);const cards=shuffle(els.flatMap(e=>[{e,f:'s'},{e,f:'n'}]));
+  st.innerHTML=`<p class="inst">${t('mem_inst')}</p><div class="mem">${cards.map((c,i)=>`<button class="mc2" data-i="${i}"><div class="in"><div class="fr">⚛</div><div class="bk" style="--c:${CAT[c.e.cat].c}">${c.f==='s'?`<b>${c.e.sym}</b>`:`<span>${nm(c.e)}</span>`}</div></div></button>`).join('')}</div>`;
+  let open=[],lock=false,matched=0;const btns=[...st.querySelectorAll('.mc2')];
+  btns.forEach(b=>b.onclick=ev=>{ev.stopPropagation();if(lock||G.over||G.paused||b.classList.contains('flip'))return;b.classList.add('flip');sfx('flip');open.push(b);
+    if(open.length===2){lock=true;const[a,c]=open;const A=cards[a.dataset.i],C=cards[c.dataset.i];
+      if(A.e===C.e){later(()=>{a.classList.add('done');c.classList.add('done');open=[];lock=false;correct(A.e,80);matched++;if(matched===els.length)later(partDone,700);},350);}
+      else later(()=>{a.classList.remove('flip');c.classList.remove('flip');open=[];lock=false;wrong(A.e,{soft:true});},850);}});
+  G.hint=()=>{lock=true;btns.forEach(b=>{if(!b.classList.contains('done'))b.classList.add('flip');});later(()=>{btns.forEach(b=>{if(!b.classList.contains('done')&&!open.includes(b))b.classList.remove('flip');});lock=open.length===2;},1400);};};
+
+/* 2) Speed quiz with timer */
+GAMES.quiz=st=>{const N=G.review?10:(G.boss?6:8);const base=pool(Math.min(N,8));let seq=[];G.L.focus.forEach(e=>seq.push(e,e));while(seq.length<N)seq=seq.concat(shuffle(base));seq=shuffle(seq.slice(0,N));
+  const qT=G.review?15:Math.max(7,15-G.diff*.45);let qi=0;
+  function next(){if(qi>=N)return partDone();const e=seq[qi++];const q=makeQ(e,pickKind(e));let tl=qT,tot=qT;
+    st.innerHTML=`<div class="qcount">${num(qi)} / ${num(N)}</div><div class="qcard glass pop"><div class="qp">${q.p}</div>${q.big?`<div class="qbig">${q.big}</div>`:''}</div><div class="opts" id="opts"></div>`;
+    const box=$('#opts',st);renderOpts(box,q.opts,(b,o)=>choose(b,o,e,box,next));
+    G.tick=dt=>{tl-=dt;setTbar(tl/tot);if(tl<=0)choose(null,null,e,box,next);};setTbar(1);
+    G.addTime=()=>{tl+=10;tot=Math.max(tot,tl);};G.hint=()=>removeTwo(box);}
+  next();};
+
+/* 3) Drag & drop into table */
+GAMES.drag=st=>{const targets=pool(G.boss?4:(G.diff<5?5:6));const rows=[...new Set(targets.map(e=>e.r))].sort((a,b)=>a-b);
+  st.innerHTML=`<p class="inst">${t('drag_inst')}</p><div class="glass tblwrap">${miniTable(rows,e=>targets.includes(e)?`<div class="cell target" data-z="${e.z}"></div>`:(isLearned(e)?`<div class="cell ghost" data-z2="${e.z}">${e.sym}</div>`:`<div class="cell void2" data-z2="${e.z}"></div>`))}</div><div class="chips">${shuffle(targets).map(e=>`<button class="chip drag" data-z="${e.z}">${e.sym}<small>${nm(e)}</small></button>`).join('')}</div>`;
+  let sel=null,left=targets.length;
+  const drop=(chip,cell)=>{if(!G||G.over||G.paused||!cell)return;const z=+chip.dataset.z,e=EL[z-1];
+    if(cell.classList.contains('target')&&+cell.dataset.z===z){cell.outerHTML=tile(e,{pop:true,force:true});chip.remove();sel=null;correct(e);if(--left===0)later(partDone,700);}
+    else{cell.classList.add('bad');setTimeout(()=>cell.classList.remove('bad'),450);wrong(e);}};
+  const validCell=el=>{const c=el&&el.closest&&el.closest('.cell');return c&&(c.dataset.z||c.dataset.z2)?c:null;};
+  st.querySelectorAll('.chip.drag').forEach(ch=>{ch.addEventListener('pointerdown',ev=>{if(!G||G.over||G.paused)return;ev.preventDefault();const sx=ev.clientX,sy=ev.clientY;let ghost=null,hov=null;
+    const mv=e=>{if(!ghost&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){ghost=ch.cloneNode(true);ghost.classList.add('ghostdrag');document.body.appendChild(ghost);}
+      if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';const c=validCell(document.elementFromPoint(e.clientX,e.clientY));if(hov&&hov!==c)hov.classList.remove('hov');if(c){c.classList.add('hov');hov=c;}}};
+    const up=e=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);if(hov)hov.classList.remove('hov');
+      if(ghost){ghost.remove();drop(ch,validCell(document.elementFromPoint(e.clientX,e.clientY)));}
+      else{st.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));if(sel===ch)sel=null;else{sel=ch;ch.classList.add('sel');sfx('click');}}};
+    document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);});});
+  st.querySelector('.ptable').addEventListener('click',ev=>{const c=validCell(ev.target);if(sel&&c&&sel.isConnected)drop(sel,c);});
+  G.hint=()=>{const ch=sel&&sel.isConnected?sel:st.querySelector('.chip.drag');if(!ch)return;const c=st.querySelector(`.cell.target[data-z="${ch.dataset.z}"]`);if(c){c.classList.add('hintc');ch.classList.add('hintc');setTimeout(()=>{c.classList.remove('hintc');ch.classList.remove('hintc');},1800);}};};
+
+/* 4) Clue detective */
+GAMES.clue=st=>{const N=G.review?4:(G.boss?4:6);const base=pool(Math.min(N,8));let seq=[];G.L.focus.forEach(e=>seq.push(e));while(seq.length<N)seq=seq.concat(shuffle(base));seq=shuffle(seq.slice(0,N));let qi=0;
+  function next(){if(qi>=N)return partDone();const e=seq[qi++];
+    const clues=[`🏷️ ${t('category')}: ${catN(e.cat)}`,`🌡️ ${t('state')}: ${stN(e.state)}`,`🛠️ ${t('use')}: ${e.use}`,`📍 ${t('period')}: ${num(e.period)}`];
+    if(e.z>=104)clues.push(`🧭 ${t('group')}: ${num(e.group)}`);
+    const extra=[e.group?`🧭 ${t('group')}: ${num(e.group)}`:'🧭 f-block',`⚖️ ${t('mass')}: ≈ ${num(Math.round(parseFloat(e.mass)))}`];
+    st.innerHTML=`<p class="inst">${t('clue_inst')} (${num(qi)}/${num(N)})</p><div class="qcard glass pop"><div class="qbig" style="font-size:48px">❓</div><ul class="clues" id="cl">${clues.map((c,i)=>`<li style="animation-delay:${i*.12}s">${c}</li>`).join('')}</ul></div><div class="opts" id="opts"></div>`;
+    const box=$('#opts',st);renderOpts(box,mk([e,...distract(e,3)],x=>nm(x),e),(b,o)=>choose(b,o,e,box,next));
+    G.hint=()=>{$('#cl',st).insertAdjacentHTML('beforeend',extra.map(c=>`<li>${c}</li>`).join(''));removeTwo(box);};}
+  next();};
+
+/* 5) Sort by atomic number */
+GAMES.sort=st=>{const els=pool(G.diff<4?5:(G.diff<10?6:7));const order=els.slice().sort((a,b)=>a.z-b.z);let idx=0;
+  st.innerHTML=`<p class="inst">${t('sort_inst')}</p><div class="sortrow" id="srow">${order.map(()=>'<div class="slot"></div>').join('')}</div><div class="chips">${shuffle(els).map(e=>`<button class="chip" data-z="${e.z}">${e.sym}<small>${nm(e)}</small></button>`).join('')}</div>`;
+  st.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(G.over||G.paused)return;const z=+b.dataset.z,e=EL[z-1];
+    if(z===order[idx].z){const s=$('#srow',st).children[idx];s.innerHTML=`<b>${e.sym}</b><small>${num(z)}</small>`;s.style.setProperty('--c',CAT[e.cat].c);s.classList.add('filled');b.remove();correct(e);idx++;if(idx===order.length)later(partDone,700);}
+    else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');wrong(e);}});
+  G.hint=()=>{const b=st.querySelector(`.chip[data-z="${order[idx].z}"]`);if(b){b.classList.add('hintc');setTimeout(()=>b.classList.remove('hintc'),1800);}};};
+
+/* 6) Falling elements into metal / metalloid / nonmetal baskets */
+GAMES.fall=st=>{const N=G.boss?7:10;const items=pool(Math.min(N,8));let seq=[];while(seq.length<N)seq=seq.concat(shuffle(items));seq=seq.slice(0,N);
+  const K=['metal','metalloid','nonmetal'];
+  st.innerHTML=`<p class="inst">${t('fall_inst')}</p><div class="fall" id="fallA"><div class="lane" style="left:33.3%"></div><div class="lane" style="left:66.6%"></div><div class="fitem" id="fItem"></div><div class="baskets">${K.map((k,i)=>`<button class="bask b${i}" data-i="${i}">🧺<span>${t(k)}</span></button>`).join('')}</div></div>`;
+  const it=$('#fItem',st),bs=[...st.querySelectorAll('.bask')];let i=-1,lane=1,y=0,cur=null,fast=false,speed=20;
+  const place=()=>{it.style.left=(lane*33.33+16.66)+'%';it.style.top=y+'%';bs.forEach((b,j)=>b.classList.toggle('act',j===lane));};
+  function spawn(){i++;if(i>=N)return partDone();cur=seq[i];lane=1;y=-2;fast=false;speed=15+G.diff*1.1+i*.9;it.style.visibility='visible';it.innerHTML=`<b>${cur.sym}</b><small>${nm(cur)}</small>`;place();}
+  function judge(){const e=cur;cur=null;const right=K.indexOf(clsOf(e));const ok=lane===right;const b=bs[lane];b.classList.add(ok?'okf':'badf');setTimeout(()=>b.classList.remove('okf','badf'),450);it.style.visibility='hidden';
+    if(ok)correct(e);else{wrong(e);floatText(e.sym+' → '+t(K[right]),'red');}later(spawn,600);}
+  const tok=G.token;let last=performance.now();
+  (function frame(now){if(!G||G.token!==tok||G.over)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(!G.paused&&cur){y+=speed*(fast?5:1)*dt;if(y>=70){y=70;place();judge();}else place();}requestAnimationFrame(frame);})(last);
+  bs.forEach(b=>b.onclick=()=>{if(!cur||G.paused)return;const k=+b.dataset.i;if(lane===k)fast=true;lane=k;sfx('click');place();});
+  G.key=e=>{if(!cur)return;if(e.key==='ArrowLeft')lane=Math.max(0,lane-1);else if(e.key==='ArrowRight')lane=Math.min(2,lane+1);else if(['1','2','3'].includes(e.key))lane=+e.key-1;else if(e.key==='ArrowDown'||e.key===' ')fast=true;else return;e.preventDefault();place();};
+  G.hint=()=>{if(cur){lane=K.indexOf(clsOf(cur));place();}};
+  spawn();};
+
+/* 7) Blank table — fill missing cells */
+GAMES.blank=st=>{const targets=pool(G.boss?4:6);const rows=[...new Set(targets.map(e=>e.r))].sort((a,b)=>a-b);
+  st.innerHTML=`<p class="inst">${t('blank_inst')}</p><div class="glass tblwrap">${miniTable(rows,e=>targets.includes(e)?`<div class="cell blank" data-b="${e.z}">?</div>`:tile(e,{showSym:true}))}</div><div class="opts" id="opts"></div>`;
+  const order=shuffle(targets);let i=0;
+  function next(){if(i>=order.length)return partDone();const e=order[i++];st.querySelectorAll('.cell.cur').forEach(c=>c.classList.remove('cur'));const cell=st.querySelector(`[data-b="${e.z}"]`);cell.classList.add('cur');
+    try{cell.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}catch(_){}
+    let near=shuffle(EL.filter(x=>x!==e&&(Math.abs(x.z-e.z)<=4||x.c===e.c))).slice(0,3);if(near.length<3)near=near.concat(distract(e,3-near.length,x=>!near.includes(x)));
+    const box=$('#opts',st);delete box.dataset.done;
+    renderOpts(box,mk([e,...near],x=>x.sym,e),(b,o)=>choose(b,o,e,box,()=>{cell.outerHTML=tile(e,{pop:true,force:true});next();}));G.hint=()=>removeTwo(box);}
+  next();};
+
+/* 8) Grand exam — build the full table from memory */
+GAMES.grand=st=>{G.noHearts=true;hud();const order=shuffle(EL);let i=0,tries=0;
+  st.innerHTML=`<div class="gprompt glass" id="gp"></div><div class="glass tblwrap">${fullTable(e=>`<div class="cell target" data-z="${e.z}"></div>`)}</div>`;
+  const show=()=>{if(i>=order.length)return partDone();const e=order[i];tries=0;$('#gp',st).innerHTML=`<span>${num(i+1)}/${num(118)}</span><b>${e.sym}</b><em>${nm(e)}</em><small class="mu">${t('grand_inst')}</small>`;};
+  st.querySelector('.ptable').addEventListener('click',ev=>{if(!G||G.over||G.paused)return;const cell=ev.target.closest('.cell.target');if(!cell)return;const e=order[i];
+    if(+cell.dataset.z===e.z){cell.outerHTML=tile(e,{pop:true,force:true});correct(e,50);i++;show();}
+    else{cell.classList.add('bad');setTimeout(()=>cell.classList.remove('bad'),450);wrong(e);tries++;if(tries>=2){const c=st.querySelector(`.cell.target[data-z="${e.z}"]`);if(c)c.classList.add('hintc');}}});
+  G.hint=()=>{const c=st.querySelector(`.cell.target[data-z="${order[i].z}"]`);if(c)c.classList.add('hintc');};
+  show();};
+
+/* =====================================================================
+   18) END OF LEVEL
+   ===================================================================== */
+function endLevel(win){if(!G||G.ended)return;G.ended=true;G.over=true;G.tick=null;const g=G;
+  const eff=g.mistakes+g.soft*.4;const acc=g.correct/Math.max(1,g.correct+eff);
+  if(g.L.type==='grand'&&acc<.7)win=false;
+  const stars=win?(acc>=.9?3:acc>=.7?2:1):0;let coins=0;const newly=[];let worldUnlocked=null;
+  if(win){
+    if(g.review){coins=15+Math.round(g.score/150);if(S.lastReview!==today())coins+=25;S.lastReview=today();S.reviews++;}
+    else{const k=lk(g.wi,g.li),prev=S.levels[k]||0,wasDone=worldDone(g.wi);S.levels[k]=Math.max(prev,stars);
+      coins=stars*10+Math.round(g.score/200)+(g.L.boss?30:0);if(prev)coins=Math.ceil(coins/2);
+      g.L.focus.forEach(e=>{if(!isLearned(e)){S.learned.push(e.z);S.fresh.push(e.z);newly.push(e);}});
+      if(stars===3)S.three=true;if(g.L.boss){S.bossWins++;}
+      if(g.L.type==='grand'){S.grandBest=Math.max(S.grandBest,Math.round(acc*100));S.finished=true;}
+      if(!wasDone&&worldDone(g.wi)&&g.wi+1<WORLDS.length)worldUnlocked=WORLDS[g.wi+1];}
+  }
+  S.coins+=coins;S.coinsEarned+=coins;S.xp+=g.score;S.maxCombo=Math.max(S.maxCombo,g.maxCombo);save();
+  if(win&&g.L.type==='grand'){checkAch();return renderFinale(acc);}
+  let nx=null;if(win&&!g.review){if(g.li+1<WORLDS[g.wi].levels.length)nx=[g.wi,g.li+1];else if(g.wi+1<WORLDS.length)nx=[g.wi+1,0];}
+  SCREEN='end';document.body.classList.add('ingame');
+  $('#app').innerHTML=`<div class="screen"><div class="end glass"><div class="eicon">${win?(stars===3?'🏆':'🎉'):'💥'}</div><h2>${win?t('win'):t('lose')}</h2>
+    ${!win?`<p class="mu">${g.L.type==='grand'?t('grand_fail'):t('gameover_heart')}</p>`:''}
+    <div class="stars">${[1,2,3].map(i=>`<span class="${i<=stars?'on':''}" style="animation-delay:${i*.25}s">★</span>`).join('')}</div>
+    <div class="estats"><div><small>${t('score')}</small><b>${num(g.score)}</b></div><div><small>${t('accuracy')}</small><b>${pctS(Math.round(acc*100))}</b></div><div><small>${t('coins')}</small><b>+${num(coins)} 🪙</b></div><div><small>${t('maxcombo')}</small><b>×${num(g.maxCombo)}</b></div></div>
+    ${newly.length?`<p><b>✨ ${t('newly')}</b></p><div class="newly">${newly.map((e,i)=>tile(e,{ignite:true,delay:.4+i*.2})).join('')}</div>`:''}
+    <div class="row center">${g.review?`<button class="btn ghost" data-go="review">🔁 ${t('review')}</button><button class="btn" data-go="menu">🏠 ${t('home')}</button>`:
+      `<button class="btn ghost" id="eRetry">🔄 ${t('retry')}</button><button class="btn ghost" id="eMap">🗺️ ${t('to_map')}</button>${nx?`<button class="btn" id="eNext">${t('next')} ➜</button>`:''}`}</div></div></div>`;
+  G=null;
+  if(win){sfx('win');if(stars===3||g.boss)fireworks(2.5);}else sfx('lose');
+  if(worldUnlocked)setTimeout(()=>{toast(t('world_unlocked')+wn(worldUnlocked));sfx('unlock');},900);
+  const r=$('#eRetry');if(r)r.onclick=()=>startLevel(g.wi,g.li);
+  const m=$('#eMap');if(m)m.onclick=()=>{curW=nx&&nx[1]===0&&worldOpen(nx[0])?nx[0]:g.wi;go('map');};
+  const n=$('#eNext');if(n)n.onclick=()=>{curW=nx[0];if(levelOpen(nx[0],nx[1]))startLevel(nx[0],nx[1]);else go('map');};
+  checkAch();scrollTo({top:0});}
+function renderFinale(acc){G=null;SCREEN='end';document.body.classList.remove('ingame');sfx('win');fireworks(8);
+  $('#app').innerHTML=`<div class="screen finale"><div class="hero"><div class="eicon" style="font-size:80px">👑</div><h1>${t('finale_t')}</h1><p class="mu" style="margin:8px 0">${t('finale_d')}</p><div class="pill" style="width:max-content;margin:8px auto">${t('accuracy')}: ${pctS(Math.round(acc*100))} · ${titleOf(S.xp,true)}</div></div>
+  <div class="glass tblwrap">${fullTable(e=>tile(e,{force:true,ignite:true,delay:e.z*.03}))}</div>
+  <div class="row center" style="margin-top:14px"><button class="btn" id="fCel">🎆 ${t('celebrate')}</button><button class="btn ghost" data-go="menu">🏠 ${t('home')}</button></div></div>`;
+  $('#fCel').onclick=()=>{fireworks(5);sfx('win');};scrollTo({top:0});}
+
+/* =====================================================================
+   19) GLOBAL EVENTS & BOOT
+   ===================================================================== */
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){sfx('click');const scr=g.dataset.go;if(scr==='map')curW=worldOpen(curW)?curW:firstOpenWorld();go(scr);return;}
+  const i=e.target.closest('[data-i]');if(i&&SCREEN!=='game'&&!e.target.closest('#modal'))showInfo(+i.dataset.i);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#modal').classList.contains('show'))closeModal();else if(G&&SCREEN==='game')pauseGame();return;}if(G&&!G.paused&&!G.over&&G.key)G.key(e);});
+document.addEventListener('pointerdown',()=>{if(S.settings.sound||S.settings.music)actx();},{once:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&SCREEN==='game'&&!G.paused&&!G.over)pauseGame();});
+$('#bSound').onclick=()=>{S.settings.sound=!S.settings.sound;save();renderTop();sfx('click');};
+$('#bMode').onclick=()=>{S.settings.mode=S.settings.mode==='dark'?'light':'dark';save();applySettings();};
+$('#bLang').onclick=()=>{S.settings.lang=isFa()?'en':'fa';save();applySettings();if(!['game','intro','end'].includes(SCREEN))go(SCREEN);};
+
+(function boot(){applySettings();bgInit();curW=firstOpenWorld();go('menu');
+  if(!S.tutorial)tutorial(()=>dailyCheck());else dailyCheck();})();
+</script>
+</body>
+</html>
